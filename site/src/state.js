@@ -102,7 +102,7 @@ export function metadata() {
   const full = tr('Илья Христофоров', 'Ilya Khristoforov')
   const titles = {
     home: full + tr(' — Backend-инженер и архитектор систем', ' — Backend Engineer & Systems Architect'),
-    about: full,
+    about: tr('Обо мне — ', 'About me — ') + full,
     work: tr('Архив исследований', 'Research archive'),
     list: tr('Реестр проектов', 'Project registry'),
     chart: tr('Семь отделов', 'Seven departments'),
@@ -119,12 +119,22 @@ export function metadata() {
         : frame === 'experiment'
           ? tr('Эксперимент · ', 'Experiment · ') + tt(project.title)
           : titles[frame]
+  const descriptions = {
+    menu: tr('Навигация по портфолио Ильи Христофорова.', 'Browse Ilya Khristoforov’s portfolio.'),
+    selection: tr('Соберите подборку проектов для обсуждения на встрече.', 'Select projects to discuss at a meeting.'),
+    list: tr('Список проектов с фильтрами по технологиям и направлениям.', 'Filter the project list by technology and discipline.'),
+    home: tr('Заказать разработку у Ильи Христофорова. Проектирую backend и API, связываю сервисы и настраиваю инфраструктуру. Обсудить проект можно в Telegram.', 'Hire Ilya Khristoforov for backend development, API design, integrations and infrastructure. Explore my work and discuss your project on Telegram.'),
+    work: tr('Проекты Ильи Христофорова. Задачи, архитектурные решения и результаты разработки веб-сервисов, мобильных приложений и инфраструктуры.', 'Explore Ilya Khristoforov’s software projects, architecture decisions and results across web, mobile and infrastructure.'),
+    graph: tr('Интерактивная карта связей между проектами и технологиями ArcForgeLab.', 'Explore connections between ArcForgeLab projects and technologies on an interactive map.'),
+    chart: tr('Семь направлений работы Ильи Христофорова от проектирования продукта до мониторинга и экспериментов.', 'Explore seven areas of my work, from product design to monitoring and experiments.'),
+    lab: title + tr('. Проекты и инженерные решения Ильи Христофорова.', '. Projects and engineering decisions by Ilya Khristoforov.'),
+  }
   return {
     title: title + ' | ArcForgeLab',
     description:
-      frame === 'project'
-        ? tt(project.summary)
-        : tr(
+      frame === 'project' || frame === 'experiment'
+        ? (frame === 'experiment' ? tr('Интерактивный опыт. ', 'Interactive experiment. ') : '') + tt(project.summary)
+        : descriptions[frame] ?? tr(
             'Илья Христофоров. Проектирую API, пишу код и отвечаю за инфраструктуру цифровых продуктов. Портфолио, инженерные решения и интерактивные эксперименты.',
             'Ilya Khristoforov. I design APIs, write code and operate digital products. Explore my projects, engineering decisions and interactive experiments.',
           ),

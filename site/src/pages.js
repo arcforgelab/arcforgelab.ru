@@ -12,9 +12,9 @@ function poster() {
 <div class="eyeline row">${ico('pin')} ${tr('Якутск, Россия', 'Yakutsk, Russia')}</div>
 <h1>${tr('Илья<br>Христофоров', 'Ilya<br>Khristoforov')}</h1>
 <h2>${tr('Backend-инженер и архитектор систем', 'Backend Engineer & Systems Architect')}</h2>
-<p>${tr('Веду продукты от идеи до запуска. Проектирую API, пишу код и&nbsp;отвечаю за&nbsp;работу сервисов после релиза.', 'I help teams take products from idea to launch. I design APIs, write code and keep services running after release.')}</p>
+<p>${tr('Разрабатываю backend на заказ. Проектирую API, связываю сервисы и&nbsp;настраиваю инфраструктуру.', 'I build custom backends, design APIs, integrate services and set up infrastructure.')}</p>
 <div class="ctas row"><a class="primary row" href="${url('chart')}">${tr('Исследовать комплекс', 'Explore the facility')} ${ico('down')}</a>
-<a class="link row" href="${url('work')}">${tr('Все проекты', 'All projects')} ${ico('out')}</a></div>
+<a class="link row" href="https://t.me/ArcForgeLab">${tr('Обсудить проект', 'Discuss a project')} ${ico('out')}</a></div>
 </div></div></div>
 <a aria-label="${tr('Семь отделов', 'Seven departments')}" class="mobileArt"  href="${url('chart')}">${printArt('day', true).replaceAll('id="', 'id="mobile-').replaceAll('url(#', 'url(#mobile-')}</a>
 </div>` + chart(true)

@@ -1,3 +1,4 @@
+import { seo, metaAttribute } from './seo.js'
 import {
   arg,
   base,
@@ -55,25 +56,14 @@ function remember() {
   history.replaceState({ ...history.state, scroll: window.scrollY }, '')
 }
 function updateHead() {
-  const { title, description, canonical } = metadata()
+  const { title, canonical } = metadata()
   document.documentElement.lang = language()
   document.title = title
-  const robots = document.querySelector('meta[name=robots]')
-  if (['menu', 'selection', 'list'].includes(frame)) {
-    const tag = robots || document.createElement('meta')
-    tag.name = 'robots'
-    tag.content = 'noindex,follow'
-    if (!robots) document.head.appendChild(tag)
-  } else robots?.remove()
+  const { tags, graph } = seo()
   document.querySelector('link[rel=canonical]').href = canonical
-  for (const [selector, content] of [
-    ['name="description"', description],
-    ['property="og:description"', description],
-    ['property="og:title"', title],
-    ['property="og:url"', canonical],
-  ]) {
-    document.querySelector('meta[' + selector + ']').content = content
-  }
+  for (const [key, value] of Object.entries(tags))
+    document.querySelector(`meta[${metaAttribute(key)}="${key}"]`).content = value
+  document.querySelector('script[type="application/ld+json"]').textContent = graph
   document.querySelectorAll('link[hreflang]').forEach((l) => {
     l.href = origin + url(frame, frame === 'graph' ? '' : arg, l.hreflang === 'en').slice(base.length - 1)
   })

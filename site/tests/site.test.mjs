@@ -151,3 +151,31 @@ test('redirect preserves path, encoded query and fragment, independent of site c
     else assert.equal(target, undefined)
   }
 })
+
+test('every localized route has distinct social metadata and a rendered card', async () => {
+  const images = new Set(), descriptions = new Set()
+  for (const english of [false, true]) {
+    for (const [view, id] of pages) {
+      const route = url(view, id, english)
+      const html = await read(route.slice(base.length) + 'index.html')
+      const meta = key => html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1]
+      const image = meta('og:image')
+      assert.equal(meta('twitter:image'), image)
+      assert.equal(meta('twitter:card'), 'summary_large_image')
+      assert.equal(meta('og:description'), meta('description'))
+      assert.ok(!descriptions.has(meta('description')), route)
+      descriptions.add(meta('description'))
+      assert.ok(!images.has(image), route)
+      images.add(image)
+      const png = await readFile('dist' + new URL(image).pathname)
+      assert.equal(png.readUInt32BE(16), 1200)
+      assert.equal(png.readUInt32BE(20), 630)
+      const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
+      const page = data['@graph'].find(item => item.image)
+      assert.equal(page.url, meta('og:url'))
+      assert.equal(page.image, image)
+      assert.equal(page['@type'] === 'Article', view === 'project')
+      assert.equal(meta('robots').includes('noindex'), ['menu','list','selection'].includes(view))
+    }
+  }
+})

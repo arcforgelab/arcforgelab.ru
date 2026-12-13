@@ -1,3 +1,5 @@
+import { seo, headMarkup } from './src/seo.js'
+import { makeCard } from './cards.mjs'
 import { build } from 'esbuild'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
@@ -47,10 +49,12 @@ async function output(route, content) {
 for (const english of [false, true])
   for (const [view, id] of pages) {
     setState({ view, id, english })
-    const { title, description, canonical } = metadata()
+    const { title, canonical } = metadata()
     const address = (lang) => origin + url(view, id, lang).slice(base.length - 1)
     const route = url(view, id)
-    const hidden = ['selection', 'menu', 'list'].includes(view)
+    const data = seo()
+    await makeCard(data)
+    const { hidden } = data
     if (!hidden) sitemap.push(`<url><loc>${esc(canonical)}</loc></url>`)
     const links = ['ru', 'en']
       .map((lang) => `<link rel="alternate" hreflang="${lang}" href="${esc(address(lang === 'en'))}">`)
@@ -63,15 +67,10 @@ for (const english of [false, true])
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <script>${bootstrap}</script>
 <title>${esc(title)}</title>
-<meta name="description" content="${esc(description)}">
+${headMarkup(data)}
 <meta name="theme-color" content="#f8f6ed">
 <meta name="yandex-verification" content="82dd14821f7c3b28">
-${hidden ? '<meta name="robots" content="noindex,follow">' : ''}
 <link rel="canonical" href="${esc(canonical)}">${links}
-<meta property="og:type" content="website"><meta property="og:site_name" content="ArcForgeLab">
-<meta property="og:url" content="${esc(canonical)}"><meta property="og:title" content="${esc(title)}">
-<meta property="og:description" content="${esc(description)}">
-<meta property="og:image" content="${origin}/assets/portrait.png">
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="${asset('.css')}">
 <script defer src="${asset('.js')}"></script>
