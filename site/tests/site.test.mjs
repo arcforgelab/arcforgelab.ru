@@ -1,3 +1,4 @@
+import { createHash } from 'node:crypto'
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, readdir, stat } from 'node:fs/promises'
@@ -154,6 +155,7 @@ test('redirect preserves path, encoded query and fragment, independent of site c
 
 test('every localized route has distinct social metadata and a rendered card', async () => {
   const images = new Set(), descriptions = new Set()
+  const contents = new Set()
   for (const english of [false, true]) {
     for (const [view, id] of pages) {
       const route = url(view, id, english)
@@ -168,6 +170,9 @@ test('every localized route has distinct social metadata and a rendered card', a
       assert.ok(!images.has(image), route)
       images.add(image)
       const png = await readFile('dist' + new URL(image).pathname)
+      const digest = createHash("sha256").update(png).digest("hex")
+      assert.ok(!contents.has(digest), route)
+      contents.add(digest)
       assert.equal(png.readUInt32BE(16), 1200)
       assert.equal(png.readUInt32BE(20), 630)
       const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])

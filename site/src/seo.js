@@ -8,7 +8,7 @@ export function seo() {
   const project = article || frame === 'experiment' ? byId(arg) : null
   const label = frame === 'about' ? tr('Обо мне', 'About me') : frame === 'home' ? tr('Илья Христофоров', 'Ilya Khristoforov') : title.split(' | ')[0]
   const socialTitle = frame === 'home' ? tr('Илья Христофоров — разработка backend и API', 'Ilya Khristoforov — Backend & API development') : label
-  const file = lang + '-' + frame + (project || frame === 'lab' ? '-' + arg : '') + '.png'
+  const file = lang + '-' + frame + (project || frame === 'lab' ? '-' + arg : '') + '-v2.png'
   const image = origin + '/assets/social/' + file
   const person = {
     '@type': 'Person', '@id': origin + '/#ilya', name: tr('Илья Христофоров', 'Ilya Khristoforov'),

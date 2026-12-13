@@ -1,13 +1,30 @@
 import { Resvg } from '@resvg/resvg-js'
-import woff from 'wawoff2'
-import { mkdir, readFile, writeFile } from 'node:fs/promises'
+import { openSync } from 'fontkit'
+import { mkdir, writeFile } from 'node:fs/promises'
 import { cover } from './src/covers.js'
 import { printArt, mark } from './src/polar.js'
-import { esc, frame, tr } from './src/state.js'
+import { frame, tr } from './src/state.js'
 
-const fonts = await Promise.all(['latin', 'cyrillic'].map(async subset =>
-  Buffer.from(await woff.decompress(await readFile(`node_modules/@fontsource/onest/files/onest-${subset}-700-normal.woff2`)))
-))
+const fonts = ['latin', 'cyrillic', 'latin-ext'].map(subset =>
+  openSync(`node_modules/@fontsource/onest/files/onest-${subset}-700-normal.woff2`)
+)
+
+// Convert the bundled glyphs to paths so CI needs no system fonts.
+function lettering(text, x, y, size, maxWidth, color, right = false) {
+  let width = 0
+  const paths = Array.from(text, char => {
+    const code = char.codePointAt(0)
+    const font = fonts.find(f => f.hasGlyphForCodePoint(code))
+    if (!font) throw Error('Missing card glyph: ' + char)
+    const glyph = font.glyphForCodePoint(code)
+    const offset = width
+    width += glyph.advanceWidth
+    return `<path transform="translate(${offset} 0)" d="${glyph.path.toSVG()}"/>`
+  })
+  const scale = Math.min(size / fonts[0].unitsPerEm, maxWidth / width)
+  return `<g fill="${color}" transform="translate(${right ? x - width * scale : x} ${y}) scale(${scale} ${-scale})">${paths.join('')}</g>`
+}
+
 export async function makeCard({ project, label, file }) {
   await mkdir('dist/assets/social', { recursive: true })
   const art = project
@@ -16,14 +33,15 @@ export async function makeCard({ project, label, file }) {
   const ink = project ? '#f8f6ed' : '#062441'
   const caption = project ? (frame === 'project' ? tr('Проект', 'Project') : tr('Эксперимент', 'Experiment')) :
     frame === 'home' ? tr('Разработка backend и API', 'Backend & API development') : tr('Илья Христофоров', 'Ilya Khristoforov')
-  const size = Math.min(78, Math.floor(1660 / label.length))
   const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" font-family="Onest" font-weight="700">
   <rect width="1200" height="630" fill="${project ? '#062441' : '#f8f6ed'}"/>
   ${art}
   <path transform="translate(50 35) scale(.14)" fill="#ff785d" d="${mark}"/>
-  <text x="122" y="62" fill="${ink}" font-size="34">ArcForgeLab</text>
-  <text x="${project ? 1148 : 50}" y="${project ? 62 : 357}" text-anchor="${project ? "end" : "start"}" fill="${project ? "#84d3cb" : "#1672ca"}" font-size="30">${esc(caption)}</text>
-  <text x="48" y="${project ? 141 : 286}" fill="${ink}" font-size="${project ? size : Math.min(54, Math.floor(860 / label.length))}">${esc(label)}</text></svg>`
-  const renderer = new Resvg(svg, { font: { fontBuffers: fonts, loadSystemFonts: false } })
+  ${lettering('ArcForgeLab', 122, 62, 34, 400, ink)}
+  ${project ? lettering(caption, 1148, 62, 30, 500, '#84d3cb', true)
+    : lettering(caption, 50, 357, 30, 480, '#1672ca')}
+  ${project ? lettering(label, 48, 141, 78, 1100, ink)
+    : lettering(label, 48, 286, 54, 520, ink)}</svg>`
+  const renderer = new Resvg(svg, { font: { loadSystemFonts: false } })
   await writeFile('dist/assets/social/' + file, renderer.render().asPng())
 }
