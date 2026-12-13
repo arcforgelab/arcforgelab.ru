@@ -1,0 +1,3 @@
+arcforgelab.com, www.arcforgelab.com, www.arcforgelab.ru {
+    redir https://arcforgelab.ru{uri} 301
+}
