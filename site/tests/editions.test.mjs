@@ -1,6 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile, stat } from 'node:fs/promises'
+import { runInNewContext } from 'node:vm'
 import { pages, url, base } from '../src/state.js'
 import { techOrigin, homeOrigin, demoOrigin, contact, demoFor } from '../src/domains.js'
 import { demos, stories, selected } from '../src/editions.js'
@@ -18,7 +19,7 @@ test('home stays small, highlights exactly two projects and has no archive runti
     assert.equal((home.match(/class="feature"/g) || []).length, 2)
     assert.equal(selected.length, 2)
     for (const p of selected) {
-      assert.ok(home.includes(homeOrigin + '/' + lang + '/work/' + p.id + '/'))
+      assert.ok(home.includes(techOrigin + '/' + lang + '/work/' + p.id + '/'))
       assert.ok(home.includes(demoOrigin + '/' + demoFor[p.id] + '/'))
     }
     assert.ok(home.includes('mailto:' + contact))
@@ -31,13 +32,26 @@ test('home stays small, highlights exactly two projects and has no archive runti
     assert.ok(home.length < 75000)
   }
 })
-test('old project and interactive links stay available until archive cutover', async () => {
+test('old project and interactive links move with query strings and fragments', async () => {
   for (const en of [false, true])
     for (const [view, id] of pages) {
       const path = '/' + url(view, id, en).slice(base.length)
-      const page = await load(homeOrigin, path)
-      assert.equal(page, (await load(techOrigin, path)).replaceAll(techOrigin, homeOrigin))
-      assert.ok(!page.includes('http-equiv="refresh"'))
+      const markup = await load(homeOrigin, path)
+      const target = techOrigin + path
+      assert.ok(markup.includes('content="0;url=' + target + '"'), path)
+      assert.ok(markup.includes('rel="canonical" href="' + target + '"'))
+      let next
+      runInNewContext(markup.match(/<script>(.*?)<\/script>/)[1], {
+        location: {
+          search: '?node=t-React&q=1',
+          hash: '#example',
+          replace: (to) => {
+            next = to
+          },
+        },
+      })
+      assert.equal(next, target + '?node=t-React&q=1#example')
+      assert.ok((await stat(file(techOrigin, path))).isFile())
     }
 })
 test('all sitemap URLs have matching canonicals, local resources and language alternates', async () => {
@@ -46,7 +60,7 @@ test('all sitemap URLs have matching canonicals, local resources and language al
     const paths = Array.from((await load(domain, '/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
     assert.equal(
       paths.length,
-      domain === techOrigin ? 2 * (pages.length - 3 + 1 + stories.length) : domain === homeOrigin ? 114 : 2,
+      domain === techOrigin ? 2 * (pages.length - 3 + 1 + stories.length) : domain === homeOrigin ? 4 : 2,
     )
     assert.ok((await load(domain, '/robots.txt')).includes('Sitemap: ' + domain + '/sitemap.xml'))
     for (const address of paths) {

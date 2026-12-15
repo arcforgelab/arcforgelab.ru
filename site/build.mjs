@@ -243,6 +243,3 @@ for (const [origin, dir] of editions) {
   console.log(origin, dir, paths.length + ' indexable pages')
 }
 console.log(projects.length + ' projects, ' + stories.length + ' articles, ' + demos.length + ' demos')
-
-// Keep old public paths live only during the certificate transition.
-await (await import('./bridge.mjs')).publishBridge()
