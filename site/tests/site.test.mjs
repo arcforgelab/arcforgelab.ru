@@ -17,7 +17,7 @@ import {
 import { getFilters, writeFilters, matching } from '../src/filter.js'
 import { renderPage } from '../src/pages.js'
 import { cover } from '../src/covers.js'
-const read = (f) => readFile(new URL('../dist/' + f, import.meta.url), 'utf8')
+const read = (f) => readFile(new URL('../dist-tech/' + f, import.meta.url), 'utf8')
 const approved =
   'graia ritvela efestgame hoppo chuluu looca uzorutum oneself core geekfest skintime drivee epc monument amga volleyball smartom monitoring proxmox cloud platform gitops gefest status cerber selfhost anti-magick presentation console bbteam nft formflow cerberai'.split(
     ' ',
@@ -62,7 +62,7 @@ test('direct views in both languages have static content, canonicals and valid l
       assert.ok(html.includes(rendered), route)
       assert.ok(html.includes('lang="' + (english ? 'en' : 'ru') + '"'))
       assert.ok(html.includes('rel="canonical" href="' + metadata().canonical + '"'))
-      assert.match(metadata().canonical, /^https:\/\/arcforgelab\.ru\/(ru|en)\//)
+      assert.match(metadata().canonical, /^https:\/\/arcforgelab\.tech\/(ru|en)\//)
       assert.doesNotMatch(html, /\[object Object\]|undefined|NaN|href="#\//)
       assert.ok(html.includes('<h1>') || view === 'menu')
       for (const [, value] of html.matchAll(/(?:href|src)="([^"]+)"/g)) {
@@ -73,16 +73,20 @@ test('direct views in both languages have static content, canonicals and valid l
           ids.add(dest.pathname)
           continue
         }
-        assert.ok(lookup(dest.pathname), route + ' → ' + dest.pathname)
+        assert.ok(
+          lookup(dest.pathname) ||
+            ['ru/articles/', 'en/articles/'].includes(dest.pathname.slice(base.length)),
+          route + ' → ' + dest.pathname,
+        )
       }
     }
-  for (const asset of ids) assert.ok((await stat('dist/' + asset.slice(base.length))).size > 0)
+  for (const asset of ids) assert.ok((await stat('dist-tech/' + asset.slice(base.length))).size > 0)
   for (const lang of ['ru', 'en']) {
-    const folders = await readdir('dist/' + lang + '/work')
+    const folders = await readdir('dist-tech/' + lang + '/work')
     assert.deepEqual(folders.sort(), [...approved, 'index.html', 'selection', 'list', 'graph'].sort())
   }
-  assert.ok((await read('work/index.html')).includes('Архив исследований'))
-  assert.ok((await read('sitemap.xml')).includes('https://arcforgelab.ru/en/work/graia/'))
+  assert.ok((await read('work/index.html')).includes('https://arcforgelab.tech/ru/work/'))
+  assert.ok((await read('sitemap.xml')).includes('https://arcforgelab.tech/en/work/graia/'))
 })
 test('multilingual search, aliases, typos and facet combinations', () => {
   const matches = (s) => matching(getFilters(new URLSearchParams(s))).map((p) => p.id)
@@ -154,13 +158,14 @@ test('redirect preserves path, encoded query and fragment, independent of site c
 })
 
 test('every localized route has distinct social metadata and a rendered card', async () => {
-  const images = new Set(), descriptions = new Set()
+  const images = new Set(),
+    descriptions = new Set()
   const contents = new Set()
   for (const english of [false, true]) {
     for (const [view, id] of pages) {
       const route = url(view, id, english)
       const html = await read(route.slice(base.length) + 'index.html')
-      const meta = key => html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1]
+      const meta = (key) => html.match(new RegExp(`(?:property|name)="${key}" content="([^"]+)"`))?.[1]
       const image = meta('og:image')
       assert.equal(meta('twitter:image'), image)
       assert.equal(meta('twitter:card'), 'summary_large_image')
@@ -169,18 +174,18 @@ test('every localized route has distinct social metadata and a rendered card', a
       descriptions.add(meta('description'))
       assert.ok(!images.has(image), route)
       images.add(image)
-      const png = await readFile('dist' + new URL(image).pathname)
-      const digest = createHash("sha256").update(png).digest("hex")
+      const png = await readFile('dist-tech' + new URL(image).pathname)
+      const digest = createHash('sha256').update(png).digest('hex')
       assert.ok(!contents.has(digest), route)
       contents.add(digest)
       assert.equal(png.readUInt32BE(16), 1200)
       assert.equal(png.readUInt32BE(20), 630)
       const data = JSON.parse(html.match(/<script type="application\/ld\+json">(.*?)<\/script>/)[1])
-      const page = data['@graph'].find(item => item.image)
+      const page = data['@graph'].find((item) => item.image)
       assert.equal(page.url, meta('og:url'))
       assert.equal(page.image, image)
       assert.equal(page['@type'] === 'Article', view === 'project')
-      assert.equal(meta('robots').includes('noindex'), ['menu','list','selection'].includes(view))
+      assert.equal(meta('robots').includes('noindex'), ['menu', 'list', 'selection'].includes(view))
     }
   }
 })

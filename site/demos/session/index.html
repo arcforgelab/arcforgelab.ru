@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Новая заявка · Лист</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142943;--sub:#556a81;--border:#dce4ec;--green:#007a61;--blue:#1f4cb6}
+body{margin:0;background:#f3f6fa;color:var(--ink);font:16px/1.45 "Adwaita Sans",system-ui,sans-serif}
+header{background:white;border-bottom:1px solid var(--border)}
+.wrap{width:min(1176px,92%);margin:auto}
+.flex,.row,.who,.brand,.pill,.file,.fileIcon,.primary,.outline,.alert,.tag{display:flex;align-items:center}
+.row{justify-content:space-between;gap:16px}
+header .row{height:76px}
+.brand{gap:10px;font-size:25px;font-weight:780;letter-spacing:-1px}
+.who{gap:10px;font-weight:550;font-size:15px}
+.avatar{display:grid;place-items:center;border-radius:50%;width:36px;height:36px;background:#e4edfd;color:#234fae;font-weight:700;font-size:14px}
+.divider{padding-left:24px;border-left:1px solid #d9e1ed;margin-left:24px;color:var(--sub);font-size:15px}
+.pill{font-size:13px;line-height:24px;padding:1px 10px;border-radius:8px;font-weight:650;background:#e8efff;color:#2956b1;gap:6px;letter-spacing:.1px}
+h1,h2,p{margin:0}h1{font-size:34px;letter-spacing:-1.1px;line-height:1.2}h2{font-size:21px;letter-spacing:-.5px}
+main{padding:34px 0 30px}
+.title{gap:14px;margin-bottom:24px}
+.alert{position:relative;overflow:hidden;min-height:138px;padding:22px 32px 22px 22px;color:white;background:linear-gradient(112deg,#102d56,#18427d 54%,#164b83);border-radius:19px;gap:23px;margin-bottom:24px}
+.alert:before,.alert:after{content:"";position:absolute;right:-75px;top:-210px;height:455px;width:455px;border:1px solid #9bdeff29;box-shadow:0 0 0 28px #b0dbff0d,0 0 0 60px #b0dbff0b;border-radius:50%;pointer-events:none}
+.alert:after{right:-52px;top:-150px}
+.alert h2{font-size:24px;margin-bottom:3px}
+.alert p{color:#e2eeff;max-width:450px;font-size:16px;line-height:1.5}
+.alert[data-view=ok]{background:linear-gradient(110deg,#10433f,#0c665b)}
+.alert[data-view=denied]{background:#603747}
+.alert[data-view=idle]{background:#234778}
+.art{width:106px;height:94px;flex:none}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:transparent;padding:0}
+button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #7fa9ff;outline-offset:2px}
+.primary,.outline{font-size:15px;font-weight:650;line-height:22px;padding:12px 21px;justify-content:center;gap:10px;white-space:nowrap;border-radius:10px;transition:background .15s}
+.primary{background:#154eb8;color:white}
+.primary:enabled:hover{background:#123e91}
+.alert .primary{margin-left:auto;z-index:1;background:white;color:#103868;padding:13px 24px}
+.alert .primary:enabled:hover{background:#e3f2ff}
+button:disabled{cursor:default;background:#e7ecf3;color:#526780;transition:none}
+.grid{display:grid;grid-template-columns:1.98fr 1fr;gap:24px;align-items:start}
+.card{border:1px solid var(--border);border-radius:18px;background:white;box-shadow:0 2px 4px #20355706;padding:26px 28px}
+.fields{display:grid;gap:17px;margin-top:21px}
+label,.caption{display:block;font-weight:600;font-size:14px}
+input,textarea,select{display:block;width:100%;max-width:100%;margin-top:7px;border:1px solid #c9d5e0;border-radius:9px;background:white;padding:11px 13px;font-weight:430;font-size:16px;line-height:1.35}
+input:disabled,textarea:disabled,select:disabled{background:#f3f6fa;opacity:1;color:#36506f}
+select{cursor:pointer;appearance:none;padding-right:36px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='19' height='19' viewBox='0 0 24 24' fill='none' stroke='%234a6078' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");background-position:right 12px center;background-repeat:no-repeat}
+textarea{resize:vertical;line-height:1.55;min-height:104px}
+.split{display:grid;grid-template-columns:1.25fr 1fr;gap:18px}
+.file{margin-top:7px;gap:12px;padding:12px 15px;background:#f7f9fc;border:1px solid var(--border);border-radius:10px;min-width:0}
+.fileIcon{background:#dcf4eb;color:var(--green);width:40px;height:42px;border-radius:9px;justify-content:center;flex:none}
+.filetext{flex:1;min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:600}
+small{display:block;color:var(--sub);font-weight:430;font-size:13px}
+.link{font-size:14px;font-weight:600;color:var(--blue)}
+.link:hover{text-decoration:underline}
+.bottom{padding-top:21px;margin-top:22px;border-top:1px solid #e5ebf1}
+.note,.sub{font-size:14px;color:var(--sub);line-height:1.5}
+.note,.tag{gap:7px}
+.note svg{flex:none}
+.tag{font-size:13px;line-height:22px;padding:3px 10px;color:var(--green);background:#e4f6ee;border-radius:50px;font-weight:600;white-space:nowrap}
+.tag:before{content:"";height:7px;width:7px;background:#139773;border-radius:100%}
+aside{display:grid;gap:18px}
+aside .card{padding:25px 24px}
+aside select{margin:15px 0 12px;font-size:15px;font-weight:550}
+.timeline{padding:0;margin:22px 0;list-style:none}
+li{position:relative;padding:0 0 21px 44px;min-height:35px;font-size:15px;font-weight:620}
+li:before{content:"";position:absolute;left:15px;top:33px;bottom:0;border-left:1px dashed #b7c9d8}
+li:last-child{padding-bottom:0}
+li:last-child:before{display:none}
+li small{font-size:14px;margin-top:3px}
+.dot{position:absolute;left:0;top:1px;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:#ddf6ed;color:var(--green)}
+.warn{color:#9a5010;background:#fff0d8}
+.await{color:#2855b9;background:#e6efff}
+.counter{border-top:1px solid #e3e9f0;padding-top:17px;font-size:15px;font-weight:550}
+output{font-weight:700;color:#1c395e;font-size:19px}
+svg{flex:none;vertical-align:middle}
+[hidden]{display:none!important}
+@media(max-width:1000px){.art{width:76px}.alert{gap:16px;padding:20px}.grid{grid-template-columns:1.65fr 1fr;gap:16px}.card,aside .card{padding:20px}.bottom{flex-wrap:wrap}.bottom .primary{width:100%}.alert .primary{padding:12px 18px}}
+@media(max-width:800px){.grid{grid-template-columns:1fr}.alert{flex-wrap:wrap}.alert .primary{margin:0}.art{display:none}.divider{display:none}.wrap{max-width:660px}.alert p{font-size:15px}.alert h2,h2{font-size:20px}header .row{height:62px}main{padding:23px 0}.title{margin-bottom:18px}h1{font-size:27px}.alert{margin-bottom:16px}}
+@media(max-width:520px){.who span:last-child{display:none}.brand{font-size:22px}.split{grid-template-columns:1fr;gap:16px}.card,aside .card{padding:17px}.card>.row:first-child{flex-wrap:wrap;gap:8px}.alert .primary{width:100%}.tag{font-size:12px}.file{padding:11px;gap:9px}.fileIcon{width:31px;height:36px}.filetext{font-size:14px}h2{font-size:18px}textarea{min-height:210px}.grid,.fields,.grid>*{min-width:0}.fields{grid-template-columns:minmax(0,1fr)}.note{font-size:13px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="check" viewBox="0 0 24 24"><path d="m5 12 5 5L20 7"/></symbol>
+<symbol id="locked" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 4v3"/></symbol>
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+<symbol id="alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v5m0 3h.01"/></symbol>
+<symbol id="file" viewBox="0 0 24 24"><path d="M6 2h8l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 0v6h6M8 12h7m-7 4h5"/></symbol>
+<symbol id="refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 1 6M4 5v6h6"/></symbol>
+</defs></svg>
+<header><div class="wrap row">
+<div class="flex"><div class="brand">
+<svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#163F83"/><path d="M8 11h13v17H8z" fill="#65E4C0"/><path d="M15 8h13v14H15z" fill="white"/><path d="m15 22 6 6v-6" fill="#46AE9E"/></svg>Лист</div><span class="divider">Сервис заявок</span></div>
+<div class="who"><span class="avatar">АК</span><span>Анна Климова</span></div>
+</div></header>
+<main class="wrap">
+<div class="flex title"><h1>Новая заявка</h1><span class="pill">Демо</span></div>
+<section class="alert" id="banner" aria-live="polite">
+<svg class="art" viewBox="0 0 108 96" aria-hidden="true">
+<circle cx="52" cy="48" r="43" fill="#366bad" opacity=".48"/><path d="M4 28h10M9 23v10m83-13h8m-4-4v8M9 74h6m-3-3v6" stroke="#6de6c7" stroke-width="2.5" stroke-linecap="round"/>
+<g transform="rotate(-9 50 45)"><rect x="26" y="13" width="51" height="65" rx="7" fill="#a7c5f6"/><rect x="30" y="9" width="51" height="65" rx="7" fill="#fff"/><path d="M40 23h16M40 34h30M40 44h21" fill="none" stroke="#7099d1" stroke-width="4.2" stroke-linecap="round"/></g>
+<path d="M76 36c6 5 13 8 22 10v13c0 14-9 23-22 30-13-7-22-16-22-30V46c9-2 16-5 22-10Z" fill="#4de1b4" stroke="#183d70" stroke-width="4" stroke-linejoin="round"/>
+<path d="m67 62 6 6 13-14" fill="none" stroke="#10515b" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+<div><h2 id="headline"></h2><p id="message"></p></div>
+<button class="primary" id="login">Войти снова <span data-icon="arrow"></span></button>
+</section>
+<div class="grid">
+<form id="request" class="card">
+<div class="row"><h2>Данные заявки</h2><span class="tag" id="badge">Черновик</span></div>
+<div class="fields">
+<label>Тема<input name="subject" required maxlength="120" value="Добавить отчёт по возвратам"></label>
+<div class="split">
+<label>Проект<select name="project"><option>Интернет-магазин</option><option>Клиентский портал</option><option>Склад</option></select></label>
+<label>Приоритет<select name="priority"><option>Обычный</option><option>Высокий</option><option>Низкий</option></select></label>
+</div>
+<label>Описание<textarea name="description" required rows="3" maxlength="3000">Нужен отчёт по возвратам за выбранный период. В таблице покажите номер заказа, дату возврата, сумму и причину. Добавьте выгрузку в CSV по образцу во вложении.</textarea></label>
+<div><p class="caption">Вложение</p>
+<div class="file"><span class="fileIcon" data-icon="file"></span><div class="filetext"><span id="filename"></span><small id="filesize"></small></div>
+<input id="picker" type="file" hidden aria-label="Выбрать файл"><button type="button" id="change" class="link">Заменить</button></div>
+</div>
+</div>
+<div class="row bottom">
+<span class="note flex"><span data-icon="locked"></span><span id="note">Черновик хранится до перезагрузки вкладки</span></span>
+<button class="primary" type="submit" id="save">Сохранить заявку</button>
+</div>
+</form>
+<aside>
+<section class="card">
+<div class="row"><h2>Сценарий</h2><button id="reset" class="link flex" style="gap:5px"><span data-icon="refresh"></span>Сбросить</button></div>
+<select id="mode" aria-label="Сценарий"><option value="401">401 · Сессия истекла</option><option value="403">403 · Недостаточно прав</option><option value="201">201 · Успешное создание</option></select>
+<p class="sub">Вход и ответы сервера имитируются. Данные остаются в этой вкладке.</p>
+</section>
+<section class="card" aria-live="polite">
+<h2>Журнал событий</h2><ol class="timeline" id="events"></ol>
+<div class="row counter"><span>Создано заявок</span><output id="count">0</output></div>
+</section>
+</aside>
+</div>
+</main>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const form=byId('request'), mode=byId('mode'), picker=byId('picker');
+const icon=name=>'<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"><use href="#'+name+'"/></svg>';
+document.querySelectorAll('[data-icon]').forEach(el=>el.innerHTML=icon(el.dataset.icon));
+const example=new File(['Номер заказа,Дата возврата,Сумма,Причина\n'+Array.from({length:36},(_,i)=>(2450+i)+',2026-10-'+String(1+i%29).padStart(2,'0')+','+(450+i*25)+',Не подошёл размер').join('\n')], 'Возвраты_образец.csv',{type:'text/csv'});
+let attachment=example, state='idle', created=null, attempts=0;
+const copy={
+ idle:['Заявка готова к проверке','Измените данные или замените файл. Нажмите «Сохранить заявку», чтобы проверить выбранный сценарий.'],
+ expired:['Сессия завершена','Текст и файл остались в этой вкладке. Войдите снова, затем сохраните заявку.'],
+ restored:['Вы снова в системе','Проверьте данные и нажмите «Сохранить заявку». Повторной отправки при входе не было.'],
+ denied:['Недостаточно прав','Заявка не создана. Черновик и файл остались в этой вкладке. Для создания заявки нужны права редактора.'],
+ ok:['Заявка № 1042 создана','Данные и вложение приняты в деморежиме. Повторная отправка отключена.']
+};
+function render(){
+ byId('banner').dataset.view=state;
+ byId('headline').textContent=copy[state][0];
+ byId('message').textContent=copy[state][1];
+ byId('login').hidden=state!=='expired';
+ byId('badge').textContent=created?'Создана':state==='idle'?'Черновик':'Черновик сохранён';
+ byId('filename').textContent=attachment.name;
+ byId('filesize').textContent=attachment.size<1024?attachment.size+' байт':(attachment.size/1024).toLocaleString('ru-RU',{maximumFractionDigits:1})+' КБ';
+ byId('save').disabled=!['idle','restored'].includes(state);
+ byId('save').textContent=created?'Заявка создана':'Сохранить заявку';
+ byId('note').textContent=created?'Данные доступны до перезагрузки вкладки':'Черновик хранится до перезагрузки вкладки';
+ for(const field of form.querySelectorAll('input,select,textarea,#change'))field.disabled=!!created;
+ const log=[];
+ const add=(t,d,k='check',c='')=>log.push('<li><span class="dot '+c+'">'+icon(k)+'</span>'+t+'<small>'+d+'</small></li>');
+ add('Форма заполнена','4 поля и 1 вложение');
+ if(mode.value==='401'&&attempts){
+   add('Сессия истекла','Сервер вернул код 401','alert','warn');
+   add('Черновик сохранён','Текст и файл остались в памяти');
+   if(state==='expired')add('Ожидается вход','Автоматической отправки нет','locked','await');
+   else add('Вход выполнен','Данные формы восстановлены');
+ }
+ if(state==='denied')add('Доступ запрещён','Код 403 · Повторных запросов нет','alert','warn');
+ if(created)add('Заявка создана','Код 201 · Сохранено один раз');
+ else if(state==='restored'||state==='idle')add('Ожидается сохранение','Отправка только по кнопке','arrow','await');
+ byId('events').innerHTML=log.join('');
+ byId('count').value=created?'1':'0';
+}
+function reset(){state='idle';created=null;attempts=0;render()}
+function reveal(){if(byId('banner').getBoundingClientRect().top<0)byId('banner').scrollIntoView({block:'start'})}
+byId('reset').onclick=()=>{form.reset();attachment=example;reset();reveal()};
+mode.onchange=()=>{reset();reveal()};
+byId('change').onclick=()=>picker.click();
+picker.onchange=()=>{if(!created&&picker.files[0]){attachment=picker.files[0];render()}};
+byId('login').onclick=()=>{if(state==='expired'){state='restored';render();byId('save').focus({preventScroll:true})}};
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(created||!['idle','restored'].includes(state))return;
+ attempts++;
+ if(mode.value==='401'&&state==='idle')state='expired';
+ else if(mode.value==='403')state='denied';
+ else {created={...Object.fromEntries(new FormData(form)),attachment};state='ok'}
+ render();reveal();
+ if(state==='expired')byId('login').focus({preventScroll:true});
+};
+render();
+</script>
+</body></html>

@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data: blob:; form-action 'none'">
+<title>Программа · Форум «Вектор 2027»</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f8fb;--tint:#ebf1f6;--ink:#19283c;--sub:#516780;--rule:#cdd9e9;--edge:#829ab8;--green:#107555;--mint:#deefe8;--rail:240px}
+body{margin:0;background:var(--paper);color:var(--ink);font:14px/20px "Adwaita Sans",system-ui,sans-serif;letter-spacing:.05px}
+button,input,textarea,select{color:inherit;font:inherit;letter-spacing:inherit}
+button,select,input[type=checkbox]{cursor:pointer}
+button{display:inline-flex;gap:8px;align-items:center;justify-content:center;padding:0;border:none;background:none;font-weight:550;white-space:nowrap}
+button:hover{background:#e7eef4}
+button[disabled]{opacity:.48;cursor:default}
+svg{width:16px;height:16px;flex:none;vertical-align:middle}
+:focus-visible{outline:2px solid #167654;outline-offset:2px}
+::selection{background:var(--mint);color:#074d36}
+:where(h1,h2,h3,p){margin:0}
+h1{font-size:30px;line-height:36px;font-weight:690;letter-spacing:-.85px}
+h2{font-size:20px;line-height:28px;letter-spacing:-.35px}
+.flex,.between,.bar,.toolbar,.row,.foot,.tabs{display:flex;align-items:center;gap:8px}
+.between,.foot{justify-content:space-between}
+.muted,.foot{color:var(--sub)}
+.outline,input:not([type=checkbox]),select,textarea{border-radius:8px;border:1px solid var(--edge);background:var(--paper);box-shadow:0 1px 2px #23364a0a;height:44px;padding:0 12px;min-width:0}
+.outline{padding:0 16px}
+.outline:hover:enabled{background:#e5eef4}
+input::placeholder,textarea::placeholder{color:var(--sub)}
+input:not([type=checkbox]),textarea,select{display:block;width:100%;font-weight:410}
+input[type=checkbox]{accent-color:var(--green);width:16px;height:16px;margin:0}
+select{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' width='18' height='18' fill='none' stroke='%23708196' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 8 4 4 4-4'/%3E%3C/svg%3E");background-position:right 11px center;background-repeat:no-repeat;padding-right:32px}
+.primary,.danger{border-radius:8px;background:var(--green);color:white;box-shadow:0 1px 2px #1d34462b;min-height:40px;padding:0 16px}
+.primary:hover{background:#095b45}
+.danger{background:#b22d3b}
+.danger:hover{background:#921e2a}
+.icon{width:40px;height:40px;padding:0;flex:none}
+aside{position:fixed;left:0;top:0;bottom:0;width:var(--rail);border-right:1px solid var(--rule);background:var(--paper);overflow:auto;z-index:5}
+.logo{padding-left:24px;display:flex;align-items:center;gap:12px;font-size:16px;font-weight:710;height:73px;border-bottom:1px solid var(--rule)}
+.logo svg{width:28px;height:28px}
+aside .outline{color:var(--sub);width:calc(100% - 24px);margin:11px 12px 12px;justify-content:start}
+nav{margin:0 8px;display:grid;gap:4px}
+nav button,summary{cursor:pointer;display:flex;align-items:center;justify-content:start;height:44px;width:100%;border-radius:8px;gap:8px;padding:0 8px;font-weight:470}
+summary{font-weight:560;padding:0 16px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:hover{background:var(--tint)}
+summary>svg:last-child{margin-left:auto;transform:rotate(-90deg)}
+details[open]>summary>svg:last-child{transform:none}
+.active,details[open]>summary,nav .active:hover{background:var(--mint);color:#075a43}
+.active{font-weight:660}
+.group{margin-top:4px;margin-left:16px;padding-left:8px;border-left:1px solid var(--rule);display:grid;gap:4px}
+.group button{font-weight:420}
+.group button.active{font-weight:680}
+main,header{margin-left:var(--rail)}
+header{height:73px;border-bottom:1px solid var(--rule);padding:0 24px;display:flex;align-items:center;gap:16px}
+.bar{gap:18px;margin-left:auto}
+.bar .icon{height:44px}
+.bar .info{padding:9px 3px;border-radius:8px}
+.user{background:var(--mint);display:grid;place-items:center;width:36px;height:36px;border-radius:8px;font-weight:700}
+#event{gap:12px;text-align:left;padding:6px;border-radius:7px;line-height:18px;}
+#event small{display:block;color:var(--sub);font-size:12px;font-weight:420;line-height:16px}
+#event svg{color:var(--sub)}
+.slash{margin-left:22.5%;font-size:18px;color:var(--sub)}
+main{padding:32px;min-width:0}
+.lead{align-items:flex-start;gap:16px}
+.lead p{margin-top:8px;font-size:16px;line-height:24px;color:var(--sub)}
+.tabs{margin:24px 0;background:var(--tint);border-radius:8px;flex-wrap:wrap;width:fit-content;padding:4px;gap:0}
+.tabs button{color:var(--sub);padding:4px 12px;border-radius:8px}
+.tabs .current{color:var(--ink);background:var(--paper);box-shadow:0 1px 3px #1a2f4330}
+.intro{margin-bottom:16px;align-items:start}
+.intro p{margin-top:4px}
+section{background:white;border:1px solid var(--rule);border-radius:16px}
+.toolbar{flex-wrap:wrap;padding:16px}
+.search{position:relative;min-width:min(192px,100%);max-width:384px;flex:1}
+.search svg{position:absolute;left:12px;top:12px;color:var(--sub)}
+.search input:not([type=checkbox]){padding-left:36px;background:white}
+.toolbar select{background-color:white}
+#show{width:176px}
+#track{width:192px}
+#columns{height:40px}
+#clear{padding:9px 7px;border-radius:7px}
+.scroller{overflow-x:auto}
+table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed;overflow-wrap:anywhere}
+tr{border-block:1px solid var(--rule)}
+tbody tr:hover{background:#f8fbfd}
+thead{background:var(--tint);color:var(--sub);font-size:12px}
+th,td{padding:8px 16px;vertical-align:middle}
+th{font-weight:560;height:45px}
+td{height:57px}
+td:first-child{font-weight:535}
+td[data-col=tools]>.flex{gap:4px}
+td[data-col=tools] .icon{background-color:var(--paper)}
+td[data-col=tools] .danger{background-color:#b52a3e}
+td[data-col=tools] .danger:hover{background:#942131}
+.flag{display:inline-block;font-weight:650;font-size:12px;line-height:16px;border-radius:8px;border:1px solid var(--rule);padding:2px 10px;white-space:nowrap}
+.live{background:#e9eff5;border-color:transparent}
+.foot{padding:12px 16px;flex-wrap:wrap}
+.foot .flex{flex-wrap:wrap}
+.foot select{width:80px;background-color:white;color:var(--ink)}
+.foot button{font-size:12px;color:var(--ink);padding:0 12px}
+.bubble{border-radius:50%;background:var(--tint);display:grid;place-items:center;width:40px;height:40px;flex:none}
+.swatch{width:20px;height:20px;display:block;border-radius:4px}
+#cols{background:white;position:absolute;border-radius:10px;padding:8px;border:1px solid var(--rule);box-shadow:0 8px 32px #14223522;z-index:4;width:200px}
+#cols label{padding:7px 10px;cursor:pointer}
+#cols label:hover{background:var(--tint)}
+dialog{color:var(--ink);background:var(--paper);border:1px solid var(--rule);border-radius:8px;box-shadow:0 8px 20px #10192329;padding:24px;width:min(576px,94vw);max-width:none;max-height:92dvh}
+dialog.wide{width:min(896px,94vw)}
+dialog::backdrop{background:#090d145f;backdrop-filter:blur(7px)}
+dialog h2{font-size:18px;line-height:21px;letter-spacing:-.22px}
+dialog .muted{margin:6px 0 16px}
+dialog .close{position:absolute;right:12px;top:12px;width:32px;height:32px;color:var(--sub);border-radius:7px}
+dialog label{display:grid;gap:11px;min-width:0;font-weight:535}
+dialog label.flex{display:flex}
+.inputs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.full{grid-column:1/-1}
+textarea{padding:9px 12px;min-height:60px;resize:vertical}
+.actions{display:flex;justify-content:end;gap:8px;padding-top:16px;border-top:1px solid var(--rule);margin-top:20px}
+.actions button{height:44px}
+.date{display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:8px;align-items:center}
+.date button{width:36px}
+.date input{color-scheme:light}.dateText{position:relative;display:block;min-width:0}.dateText>span{position:absolute;inset:2px;border-radius:7px;display:flex;align-items:center;background:var(--paper);padding:0 11px;font-weight:420;pointer-events:none}.dateText:focus-within>span{display:none}
+dialog input:not([type=checkbox]):focus-visible{outline-offset:0;outline-width:1px}
+#event{max-width:35vw}#event div{overflow:hidden;text-overflow:ellipsis}
+
+.date input::-webkit-calendar-picker-indicator{display:none}
+.note{border-radius:8px;padding:12px;background:var(--tint);margin:12px 0;color:var(--sub)}
+.list{display:grid;gap:5px;max-height:58vh;overflow:auto}
+.list button,.list article{padding:10px 12px;display:block;text-align:left;white-space:normal;border-radius:8px;border:1px solid var(--rule);overflow-wrap:anywhere}
+.list small{display:block;color:var(--sub);font-size:13px;margin-top:3px;font-weight:430}
+#feedback{position:fixed;bottom:30px;right:24px;border:1px solid #b7d9ce;padding:13px 18px;background:#e8f7f1;box-shadow:0 6px 18px #132d3b16;border-radius:12px;color:#074f3c;max-width:90%;z-index:6}
+#menu,#shade,[hidden]{display:none!important}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:1200px){.slash{margin-left:5%}main{padding:24px}.wideTable{min-width:920px}}
+@media(max-width:1024px){
+main,header{margin:0}aside{transform:translateX(-100%)}#menu{display:inline-flex!important;width:28px;height:42px}
+body.open aside{transform:none}body.open #shade{display:block!important;position:fixed;inset:0;background:#0c162b66;z-index:4}
+header{padding:0 12px;gap:10px;height:72px}.slash{display:none}.bar{gap:10px}#event{min-width:0}
+#event div{min-width:0;overflow:hidden;text-overflow:ellipsis}#event{padding:6px;max-width:54%}
+}
+@media(max-width:700px){
+main{padding:16px}.lead,.intro{flex-direction:column;align-items:start}
+h1{font-size:24px;line-height:32px}.lead p{letter-spacing:.2px}
+.bar .info{display:none}
+.foot .flex{row-gap:10px}
+.wideTable{min-width:0}th,td{padding:8px 16px}.inputs{grid-template-columns:minmax(0,1fr)}dialog{padding:18px}
+#cols{max-width:88vw}#modePanel{min-width:0}#event{margin-left:0}
+}
+@media(max-width:370px){.bar{gap:4px}.bar button:last-child svg{display:none}#event{gap:2px}.toolbar{padding:12px}th,td{padding:8px 7px}td[data-col=tools] .icon{width:36px}.tabs button{padding:4px 9px}.date{grid-template-columns:minmax(0,1fr) 36px}}
+</style>
+</head>
+<body>
+<div id="shade"></div>
+<aside>
+<div class="logo"><svg viewBox="0 0 28 28" fill="none" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="5" stroke="currentColor" stroke-width="2.3"/><path d="m7 11 7 7 7-7" stroke="#117856" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>События</div>
+<button class="outline" data-action="find"><i data-i="search"></i>Поиск по разделам</button>
+<nav>
+<button data-action="overview"><i data-i="grid"></i>Обзор</button>
+<details open><summary><i data-i="calendar"></i>Подготовка<i data-i="down"></i></summary><div class="group">
+<button data-action="plan">План подготовки</button>
+<button data-action="speakers">Карточки спикеров</button>
+<button class="active" data-action="schedule">Программа</button>
+<button data-action="tracks">Направления</button>
+<button data-action="drafts">Черновики</button>
+</div></details>
+<details><summary><i data-i="door"></i>Проведение<i data-i="down"></i></summary><div class="group">
+<button data-action="preview">Программа для гостей</button><button data-action="published">Опубликовано</button>
+</div></details>
+<details><summary><i data-i="chart"></i>Результаты<i data-i="down"></i></summary><div class="group">
+<button data-action="summary">Сводка по залам</button><button data-action="export">Скачать CSV</button>
+</div></details>
+<details><summary><i data-i="gear"></i>Настройки<i data-i="down"></i></summary><div class="group">
+<button data-action="prefs">Конференция</button><button data-action="reset">Сбросить изменения</button>
+</div></details>
+</nav>
+</aside>
+<header>
+<button id="menu" aria-label="Открыть меню"><i data-i="menu"></i></button>
+<span class="slash">/</span>
+<button id="event" data-action="prefs"><div><small>Мероприятие</small><span id="eventName"></span></div><i data-i="switch"></i></button>
+<div class="bar">
+<button class="outline icon" aria-label="Поиск по разделам" data-action="find"><i data-i="search"></i></button>
+<button class="info" data-action="help"><i data-i="help"></i>Справка</button>
+<button aria-label="Профиль" data-action="profile"><span class="user">И</span><i data-i="down"></i></button>
+</div>
+</header>
+<main>
+<div class="lead between"><div><h1>Программа</h1><p id="timezone"></p></div><button class="primary" id="add">Добавить выступление</button></div>
+<div class="tabs" role="tablist" aria-label="Программа"></div>
+<div id="intro"></div>
+<section>
+<div class="toolbar">
+<label class="search"><i data-i="search"></i><input type="search" id="query" aria-label="Поиск по таблице"></label>
+<select aria-label="Статус публикации" id="show"><option value="">Все статусы</option><option value="live">Опубликовано</option><option value="draft">Черновики</option></select>
+<select aria-label="Направление" id="track"></select>
+<button class="outline" id="columns" aria-expanded="false"><i data-i="columns"></i>Колонки</button>
+<button hidden id="clear">Сбросить фильтры</button>
+</div>
+<div class="scroller"><table id="records"></table></div>
+<div class="foot"><span id="total" aria-live="polite"></span><div class="flex"><span>Строк на странице</span><select id="limit" aria-label="Строк на странице"><option>5</option><option>10</option><option selected>25</option><option>50</option></select><span id="current"></span><button class="outline" id="prev">Предыдущая</button><button class="outline" id="next">Следующая</button></div></div>
+</section>
+</main>
+<div id="cols" hidden></div><div id="feedback" role="status" hidden></div>
+<dialog id="modal" aria-labelledby="dialogHeading"></dialog>
+<script>
+'use strict';
+const el=id=>document.getElementById(id);
+const iconPaths={
+search:'M17 17l4 4M19 11a8 8 0 1 1-16 0 8 8 0 1 1 16 0',
+grid:'M3 3h7v7H3zM14 3h7v5h-7zM3 14h7v7H3zM14 12h7v9h-7z',
+calendar:'M5 4h14q2 0 2 2v13q0 2-2 2H5q-2 0-2-2V6q0-2 2-2M7 2v5m10-5v5M3 10h18M8 14h.1m4 0h.1m4 0h.1M8 17h.1m4 0h.1',
+down:'m6 9 6 6 6-6',switch:'m7 8 5-5 5 5M7 16l5 5 5-5',
+columns:'M5 3h14q2 0 2 2v14q0 2-2 2H5q-2 0-2-2V5q0-2 2-2M9 3v18M15 3v18',
+door:'M2 21h20M6 21V4l9-2v19M15 5h4v16M12 13h.1',
+chart:'M3 3v16q0 2 2 2h16M8 16v-4m5 4V6m5 10V9',
+gear:'M9 3h6l.7 2.5 2 1 2.3-.6 2 4-2 2v2l2 2-2 4-2.3-.6-2 1L15 22H9l-.7-2.4-2-1L4 19l-2-4 2-2v-2L2 9l2-4 2.3.6 2-1ZM16 12a4 4 0 1 0-8 0 4 4 0 1 0 8 0',
+help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M9 9a3 3 0 1 1 4 3q-1 .5-1 2m0 3h.1',
+menu:'M4 3h16q1.5 0 1.5 2v14q0 2-1.5 2H4q-1.5 0-1.5-2V5q0-2 1.5-2M10 3v18',
+sort:'M7 20V3L3 7m4-4 4 4m6-4v17l4-4m-4 4-4-4',up:'M12 20V4L5 11m7-7 7 7',desc:'M12 4v16l-7-7m7 7 7-7',
+edit:'M3 21l1-5L17 3q1-1 2 0l2 2q1 1 0 2L8 20zM14 6l4 4',
+qr:'M3 3h6v6H3zM15 3h6v6h-6zM3 15h6v6H3zM12 3v2m0 4v4H8m-5-1h1m12 0h2m3 0v3h-5v3m-4-2v5h2m4-1v1m3-2v2',
+close:'M6 6l12 12M18 6 6 18',trash:'M3 6h18M9 3h6l1 3H8ZM5 6l1 15h12l1-15M10 10v7m4-7v7'};
+function icon(type){return '<svg aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" viewBox="0 0 24 24"><path d="'+iconPaths[type]+'"/></svg>'}
+document.querySelectorAll('[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i));
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+const seed=()=>{
+ const speakers=[
+ ['Мария Ладина','Руководит командой продуктовых исследований'],
+ ['Юрий Мостов','Специалист по клиентскому опыту'],
+ ['Ева Озерова','Консультант по управлению изменениями'],
+ ['Егор Ветров','Аналитик торговых сервисов'],
+ ['Лев Чернов','Архитектор цифровых платформ'],
+ ['Вера Светлова','Куратор образовательных программ'],
+ ['Павел Поляков','Разработчик систем автоматизации'],
+ ['Елена Лесина','Продуктовый дизайнер'],
+ ['Роман Вешний','Руководитель проектного офиса']
+ ].map(([name,bio],i)=>({id:i+1,name,bio}));
+ const tracks=[['Продукт','#226aac'],['Управление','#cb7454'],['Технологии','#207852']].map(([name,color],i)=>({id:i+1,name,color}));
+ const talks=[
+ ['Запуск продукта','Как проверить спрос на сервис до того, как команда приступит к разработке. Разбор трёх пилотных проектов.',1,1,'09:30','10:10',1],
+ ['Голос клиента','Какие вопросы помогают понять, почему покупатели не возвращаются, и как внедрить обратную связь в работу команды.',1,2,'10:20','11:00',1],
+ ['Рост команды','Как сохранить скорость принятия решений, когда за год команда выросла вдвое?',2,3,'11:10','11:50',0],
+ ['Метрики продаж','Путь от первой покупки до повторного заказа. Считаем конверсию и проверяем, какие изменения принесли результат.',1,1,'12:00','12:40',1],
+ ['Архитектура без простоев','Практический разбор обновления сервиса заказов без остановки продаж.',3,2,'13:30','14:10',1],
+ ['Наставничество в команде','Как составить план первых четырёх недель для нового специалиста и оценить результаты адаптации.',2,3,'14:20','15:00',0],
+ ['Автоматизация заявок','От входящего обращения до отчёта о выполнении. Собираем процесс и выбираем точки контроля.',3,1,'15:10','15:50',1],
+ ['Интерфейсы для всех','Проверяем форму покупки билета с клавиатурой и программой экранного доступа.',1,2,'16:00','16:40',1],
+ ['Итоги и открытая дискуссия','Обсуждаем результаты встреч и отвечаем на вопросы участников конференции.',2,1,'17:00','17:50',0]
+ ].map(([title,description,track,room,start,end,live],i)=>({id:i+1,title,description,track,place:['Зал «Горизонт»','Зал «Восток»','Зал «Маяк»'][room-1],start:'2027-04-16T'+start,end:'2027-04-16T'+end,speaker:i+1,guest:'',live:!!live}));
+ return {name:'Форум «Вектор 2027»',zone:'Asia/Yakutsk',talks,speakers,tracks}
+};
+const storageKey='vector.agenda.v1';
+let data=seed();
+try{const stored=localStorage.getItem(storageKey);if(stored)data=JSON.parse(stored)}catch{}
+let view='talks',page=0,sort=0,timer;
+const modal=el('modal'),q=el('query'),publication=el('show'),topic=el('track'),limit=el('limit'),phone=matchMedia('(max-width:700px)');
+const names={talks:'Расписание',speakers:'Спикеры',tracks:'Направления'};
+const groups={talks:{title:'Выступление',description:'Описание',speaker:'Спикер',track:'Направление',start:'Начало',end:'Окончание',place:'Место',live:'Публикация',tools:'Действия'},speakers:{name:'Спикер',bio:'О спикере',amount:'Выступлений',tools:'Действия'},tracks:{name:'Направление',color:'Цвет',amount:'Выступлений',tools:'Действия'}};
+const visible={talks:['title','speaker','start','place','live','tools'],speakers:['name','bio','amount','tools'],tracks:['name','color','amount','tools']};
+const compact={talks:['title','speaker','tools'],speakers:['name','tools'],tracks:['name','tools']};
+const columns=()=>phone.matches?compact[view]:visible[view];
+const find=(type,id)=>data[type].find(t=>t.id===id);
+const speaker=t=>find('speakers',t.speaker)?.name||t.guest||'—';
+const fmt=dt=>dt.slice(0,10).split('-').reverse().join('.')+', '+dt.slice(11);
+const opt=(items,first,id=0)=>'<option value="">'+first+'</option>'+items.map(t=>'<option value="'+t.id+'" '+(t.id===id?'selected':'')+'>'+esc(t.name)+'</option>').join('');
+function flash(text){
+ const msg=el('feedback');msg.textContent=text;msg.hidden=false;clearTimeout(timer);timer=setTimeout(()=>msg.hidden=true,2700)
+}
+function save(message){
+ try{localStorage.setItem(storageKey,JSON.stringify(data));flash(message)}catch{flash('Изменения доступны только до закрытия страницы')}
+}
+function update(){
+ el('eventName').textContent=data.name;document.title='Программа · '+data.name;
+ el('timezone').textContent='Часовой пояс мероприятия — '+data.zone+'. Гостям видны только опубликованные выступления.';
+ document.querySelector('.tabs').innerHTML=Object.entries(names).map(([key,label])=>'<button role="tab" data-tab="'+key+'" aria-selected="'+(key===view)+'" class="'+(key===view?'current':'')+'">'+label+(key!=='talks'?' ('+data[key].length+')':'')+'</button>').join('');
+ const talks=view==='talks',speakers=view==='speakers';
+ el('add').hidden=publication.hidden=topic.hidden=!talks;
+ const selected=topic.value;topic.innerHTML=opt(data.tracks,'Все направления',+selected);
+ el('intro').innerHTML=talks?'':'<div class="intro between"><div><h2>'+(speakers?'Спикеры':'Направления программы')+'</h2><p class="muted">'+(speakers?'Карточки и описания участников программы.':'Распределите выступления по темам и выберите цвета.')+'</p></div><button id="addItem" class="primary">Добавить '+(speakers?'спикера':'направление')+'</button></div>';
+ q.placeholder=talks?'Выступление, спикер или место…':speakers?'Имя или описание спикера…':'Название направления…';
+ document.querySelectorAll('.group button').forEach(b=>b.classList.toggle('active',b.dataset.action===(talks?'schedule':view)));
+ table();
+}
+function clear(){page=0;q.value=publication.value=topic.value='';sort=0}
+function go(key){clear();view=key;update();window.scrollTo(0,0)}
+function filtered(){
+ const query=q.value.trim().toLocaleLowerCase('ru');
+ return data[view].filter(t=>{
+ if(view!=='talks')return (t.name+' '+(t.bio||'')).toLocaleLowerCase('ru').includes(query);
+ return (!publication.value||t.live===(publication.value==='live'))&&(!topic.value||t.track===+topic.value)&&[t.title,speaker(t),t.description,t.place].join(' ').toLocaleLowerCase('ru').includes(query)
+ }).sort((a,b)=>sort&&view==='talks'?sort*a.start.localeCompare(b.start):0)
+}
+function tool(action,label,t,style='outline'){
+ return '<button class="icon '+style+'" data-row="'+t.id+'" data-tool="'+action+'" title="'+label+'" aria-label="'+label+' · '+esc(t.title||t.name)+'">'+icon(action)+'</button>'
+}
+function cell(t,k){
+ if(k==='tools')return '<div class="flex">'+(view==='talks'?tool('qr','QR выступления',t):'')+tool('edit','Изменить',t)+(view!=='talks'?tool('trash','Удалить',t,'danger'):'')+'</div>';
+ if(k==='speaker')return esc(speaker(t));
+ if(k==='track')return esc(find('tracks',t.track)?.name||'—');
+ if(k==='start'||k==='end')return fmt(t[k]);
+ if(k==='live')return '<span class="flag '+(t.live?'live':'')+'">'+(t.live?'Опубликовано':'Черновик')+'</span>';
+ if(k==='name'&&view==='speakers')return '<div class="flex"><span class="bubble">'+esc(t.name[0])+'</span>'+esc(t.name)+'</div>';
+ if(k==='amount')return data.talks.filter(a=>a[view==='speakers'?'speaker':'track']===t.id).length;
+ if(k==='color')return '<span class="swatch" style="background:'+esc(t.color)+'"></span>';
+ return esc(t[k])
+}
+function table(){
+ const rows=filtered(),n=+limit.value,last=Math.max(0,Math.ceil(rows.length/n)-1);page=Math.min(last,page);
+ const start=page*n,end=Math.min(start+n,rows.length),cols=Object.keys(groups[view]).filter(k=>columns().includes(k));
+ el('clear').hidden=!(publication.value||topic.value||q.value);
+ const table=el('records');table.className=cols.length>=6?'wideTable':'';
+ const widths=phone.matches?{tools:innerWidth<=370?92:116}:{tools:142,live:166,start:178,end:178,place:154,amount:160,color:140};
+ const width=k=>phone.matches&&k==='title'&&cols.length===3&&innerWidth>=390?'37%':widths[k]?widths[k]+'px':view==='talks'&&k==='title'&&cols.length===6?'25%':'auto';
+ const min=cols.reduce((acc,k)=>acc+(widths[k]||(phone.matches?85:165)),0);
+ table.style.minWidth=min+'px';
+ table.innerHTML='<colgroup>'+cols.map(k=>'<col style="width:'+width(k)+'">').join('')+'</colgroup><thead><tr>'+cols.map(k=>'<th scope="col">'+(k==='start'?'<button id="sort">Начало '+icon(sort>0?'up':sort<0?'desc':'sort')+'</button>':groups[view][k])+'</th>').join('')+'</tr></thead><tbody>'+(rows.slice(start,end).map(t=>'<tr>'+cols.map(k=>'<td data-col="'+k+'">'+cell(t,k)+'</td>').join('')+'</tr>').join('')||'<tr><td colspan="'+cols.length+'" class="muted">По этим условиям ничего не найдено.</td></tr>')+'</tbody>';
+ el('total').textContent=rows.length?(start+1)+'–'+end+' из '+rows.length:'0 из 0';
+ el('current').textContent='Страница '+(page+1)+' из '+(last+1);el('prev').disabled=!page;el('next').disabled=page===last;
+}
+function closeColumns(){el('cols').hidden=true;el('columns').setAttribute('aria-expanded','false')}
+function openColumns(){
+ const popup=el('cols'),button=el('columns'),at=button.getBoundingClientRect();
+ if(!popup.hidden)return closeColumns();
+ popup.innerHTML=Object.entries(groups[view]).map(([k,v])=>'<label class="flex"><input type="checkbox" value="'+k+'" '+(columns().includes(k)?'checked':'')+' '+(['title','name'].includes(k)?'disabled':'')+'>'+v+'</label>').join('');
+ popup.hidden=false;button.setAttribute('aria-expanded','true');popup.style.left=Math.min(innerWidth-popup.offsetWidth-12,at.left)+'px';popup.style.top=(scrollY+at.bottom+6)+'px'
+}
+el('cols').onchange=e=>{const list=columns(),k=e.target.value;if(e.target.checked)list.push(k);else list.splice(list.indexOf(k),1);table()};
+el('columns').onclick=openColumns;
+phone.onchange=()=>{closeColumns();table()};
+for(const input of [q,publication,topic,limit])input.oninput=()=>{page=0;table()};
+el('clear').onclick=()=>{clear();table()};
+el('prev').onclick=()=>{page--;table()};
+el('next').onclick=()=>{page++;table()};
+function show(title,body,wide=false){
+ modal.className=wide?'wide':'';
+ modal.innerHTML='<button class="close" data-close aria-label="Закрыть">'+icon('close')+'</button><h2 id="dialogHeading">'+esc(title)+'</h2>'+body;
+ el('feedback').hidden=true;if(!modal.open)modal.showModal();modal.scrollTop=0;
+ modal.querySelectorAll('textarea').forEach(area=>{area.style.height=Math.max(60,area.scrollHeight+2)+'px';area.style.maxHeight='180px'});
+ const first=modal.querySelector('input[type=text],input[type=search],input[type=number]');if(first){first.focus();first.select()}
+}
+function form(title,hint,fields,commit,wide=false,submit='Сохранить'){
+ show(title,'<p class="muted">'+esc(hint)+'</p><form id="editor"><div class="inputs">'+fields+'</div><p id="problem" class="note" style="color:#942131" hidden role="alert"></p><div class="actions"><button type="button" class="outline" data-close>Отмена</button><button type="submit" class="primary">'+submit+'</button></div></form>',wide);
+ el('editor').onsubmit=e=>{
+   e.preventDefault();
+   const item=Object.fromEntries(new FormData(e.target));Object.keys(item).forEach(k=>item[k]=item[k].trim());
+   const error=commit(item);
+   if(error){el('problem').textContent=error;el('problem').hidden=false;return}
+   modal.close();update()
+ }
+}
+const field=(title,content,full=false)=>'<label class="'+(full?'full':'')+'">'+title+content+'</label>';
+const textField=(key,value='',required=false)=>'<input type="text" maxlength="110" name="'+key+'" value="'+esc(value)+'" '+(required?'required':'')+'>';
+const memo=(key,value)=>'<textarea rows="2" name="'+key+'" maxlength="1000">'+esc(value)+'</textarea>';
+const dateField=(key,value)=>'<span class="date"><span class="dateText"><input name="'+key+'" type="datetime-local" value="'+value+'" required><span aria-hidden="true">'+fmt(value).replace(',','')+'</span></span><button class="outline icon" type="button" aria-label="Выбрать дату и время"  data-date>'+icon('calendar')+'</button></span>';
+function edit(id){
+ const old=find(view,id),t=old||{},talk=view==='talks',sp=view==='speakers';
+ const fields=talk?
+ field('Название *',textField('title',t.title,true),true)+field('Описание',memo('description',t.description),true)+
+ field('Имя спикера (если нет карточки)',textField('guest',old?(t.speaker?speaker(t):t.guest):''))+
+ field('Карточка спикера','<select name="speaker">'+opt(data.speakers,'Не выбрана',t.speaker)+'</select>')+
+ field('Направление','<select name="track">'+opt(data.tracks,'Не выбрано',t.track)+'</select>')+field('Место',textField('place',t.place))+
+ field('Начало *',dateField('start',t.start||'2027-04-16T18:00'))+field('Окончание *',dateField('end',t.end||'2027-04-16T18:40'))+
+ '<label class="flex full" style="gap:11px"><input type="checkbox" name="live" '+(t.live?'checked':'')+'>Опубликовано</label>':
+ field(sp?'Имя и фамилия *':'Название *',textField('name',t.name,true),true)+(sp?field('О спикере',memo('bio',t.bio),true):field('Цвет','<input type="color" name="color" value="'+esc(t.color||'#16765c')+'">',true));
+ const heading=talk?(old?'Изменить выступление':'Новое выступление'):(old?'Изменить ':'Добавить ')+(sp?'спикера':'направление');
+ form(heading,talk?'Часовой пояс мероприятия — '+data.zone+'.':sp?'Эти данные будут видны в карточке спикера.':'Выберите цвет для программы гостей.',fields,v=>{
+   if(talk){
+     if(!v.title)return 'Введите название выступления.';
+     if(v.start>=v.end)return 'Окончание должно быть позже начала.';
+     v.speaker=+v.speaker;v.track=+v.track;v.live=!!v.live;
+     if(v.speaker)v.guest='';
+     const conflict=data.talks.find(a=>a.id!==id&&a.live&&v.live&&a.start<v.end&&a.end>v.start&&((a.place&&a.place.toLowerCase()===v.place.toLowerCase())||(a.speaker&&a.speaker===v.speaker)));
+     if(conflict)return 'Зал или спикер уже заняты. Проверьте время выступления «'+conflict.title+'».'
+   }else if(!v.name)return 'Заполните обязательное поле.';
+   if(old){
+     Object.assign(old,v);
+     if(talk&&((publication.value&&v.live!==(publication.value==='live'))||(topic.value&&v.track!==+topic.value)||(q.value&&!filtered().some(r=>r.id===id))))clear();
+   }else{
+     v.id=Math.max(0,...data[view].map(x=>x.id))+1;
+     data[view].push(v);clear();page=Math.floor((data[view].length-1)/+limit.value)
+   }
+   save(talk?(v.live?'Выступление опубликовано':'Черновик сохранён'):'Изменения сохранены')
+ },talk);
+ if(talk){
+   const fields=el('editor').elements;
+   for(const dt of [fields.start,fields.end])dt.oninput=()=>dt.nextElementSibling.textContent=dt.value?fmt(dt.value).replace(',',''):'Выберите дату';
+   fields.speaker.onchange=()=>fields.guest.value=find('speakers',+fields.speaker.value)?.name||'';
+   fields.guest.oninput=()=>fields.speaker.value='';
+ }
+}
+function removeItem(id){
+ const k=view==='speakers'?'speaker':'track',item=find(view,id);
+ if(data.talks.some(t=>t[k]===id)){
+   show('Карточка используется','<p class="note">Сначала измените связанные выступления. Затем вы сможете удалить карточку «'+esc(item.name)+'».</p><div class="list">'+data.talks.filter(t=>t[k]===id).map(t=>'<button data-edit-talk="'+t.id+'">'+esc(t.title)+'</button>').join('')+'</div>');return
+ }
+ form('Удалить карточку?',item.name,'',()=>{data[view]=data[view].filter(t=>t.id!==id);save('Карточка удалена')},false,'Удалить')
+}
+function overview(){
+ const ready=data.talks.filter(t=>t.live).length;
+ show(data.name,'<p class="muted">Состояние программы</p><div class="list">'+
+ [['schedule','Всего выступлений',data.talks.length],['published','Опубликовано',ready],['drafts','Ожидают публикации',data.talks.length-ready],['speakers','Спикеры',data.speakers.length],['tracks','Направления',data.tracks.length]].map(([a,b,n])=>'<button data-action="'+a+'">'+b+' <strong style="float:right">'+n+'</strong></button>').join('')+'</div>');
+}
+function preview(){
+ show('Программа для гостей','<p class="muted">'+esc(data.name)+' · '+esc(data.zone)+'</p><div class="list">'+(data.talks.filter(t=>t.live).sort((a,b)=>a.start.localeCompare(b.start)).map(t=>{
+ const track=find('tracks',t.track);
+ return '<article style="border-left:4px solid '+esc(track?.color||'#bbcada')+'"><small>'+fmt(t.start)+' – '+t.end.slice(11)+' · '+esc(t.place)+'</small><strong>'+esc(t.title)+'</strong><div>'+esc(speaker(t))+' · '+esc(track?.name||'Без направления')+'</div><small>'+esc(t.description)+'</small></article>'
+ }).join('')||'<p>В программе пока нет опубликованных выступлений.</p>')+'</div>')
+}
+function download(content,type,name){
+ const href=URL.createObjectURL(new Blob([content],{type}));const a=document.createElement('a');a.href=href;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(href),1500)
+}
+function csv(){
+ const rows=[['Выступление','Спикер','Начало','Окончание','Место','Статус'],...data.talks.map(t=>[t.title,speaker(t),fmt(t.start),fmt(t.end),t.place,t.live?'Опубликовано':'Черновик'])];
+ const quote=value=>'"'+value.replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
+ download('\ufeff'+rows.map(row=>row.map(quote).join(';')).join('\r\n'),'text/csv;charset=utf-8','Программа.csv')
+}
+// QR версии 1, коррекция L, байтовый режим. Содержимое — локальный код выступления.
+function qrArt(value){
+ const words=Array.from(value,c=>c.charCodeAt(0)),bytes=[64|(words.length>>4)];let carry=words.length<<4;
+ for(const word of words){bytes.push(carry|(word>>4));carry=(word&15)<<4}
+ bytes.push(carry);
+ for(let i=0;bytes.length<19;i++)bytes.push(i%2?17:236);
+ function gf(a,b){let result=0;while(b){if(b&1)result^=a;b>>=1;a=(a<<1)^((a&128)?285:0)}return result}
+ const ecc=Array(7).fill(0);
+ for(const b of bytes){const x=b^ecc.shift();ecc.push(0);[127,122,154,164,11,68,117].forEach((g,i)=>ecc[i]^=gf(g,x))}
+ const bits=bytes.concat(ecc).flatMap(x=>Array.from({length:8},(_,i)=>(x>>(7-i))&1));
+ const m=Array.from({length:21},()=>Array(21).fill(null));
+ for(const [r,c] of [[3,3],[3,17],[17,3]])for(let y=-4;y<=4;y++)for(let x=-4;x<=4;x++)if(m[r+y]&&c+x>=0&&c+x<21)m[r+y][c+x]=[0,1,3].includes(Math.max(Math.abs(y),Math.abs(x)))?1:0;
+ for(let i=8;i<=12;i++)m[i][6]=m[6][i]=1-i%2;
+ for(let i=0;i<15;i++){
+   const bit=(0x77c4>>i)&1;
+   if(i<8)m[i+(i>=6?1:0)][8]=bit;
+   else m[8][14-i+(i===8?1:0)]=bit;
+   if(i<8)m[8][20-i]=bit;else m[6+i][8]=bit
+ }
+ m[13][8]=1;
+ let n=0,up=true;
+ for(let x=20;x>=1;x-=2){if(x===6)x--;for(let i=0;i<21;i++){const y=up?20-i:i;for(let k=x;k>x-2;k--)if(m[y][k]===null)m[y][k]=bits[n++]^((y+k)%2===0?1:0)}up=!up}
+ const d=m.map((row,y)=>row.map((on,x)=>on?'M'+(x+4)+' '+(y+4)+'h1v1h-1z':'').join('')).join('');
+ return '<svg viewBox="0 0 29 29" style="display:block;width:232px;height:232px;max-width:100%;margin:auto" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg"><rect width="29" height="29" fill="white"/><path fill="black" d="'+d+'"/></svg>'
+}
+function qr(t){
+ const token='TALK-'+String(t.id).padStart(5,'0'),art=qrArt(token);
+ show('QR выступления','<p class="muted">'+esc(t.title)+' · '+fmt(t.start)+'</p><div id="qrArt">'+art+'</div><p class="note">Код содержит номер выступления <strong>'+token+'</strong>. Его можно распечатать для стойки регистрации.</p><div class="actions"><button class="outline" data-close>Закрыть</button><button class="primary" id="downloadQR">Скачать QR</button></div>');
+ el('downloadQR').onclick=()=>download(art,'image/svg+xml',token+'.svg')
+}
+function run(action){
+ document.body.classList.remove('open');if(modal.open)modal.close();
+ if(action==='schedule'||action==='speakers'||action==='tracks'){go(action==='schedule'?'talks':action);return}
+ if(action==='drafts'||action==='published'){go('talks');publication.value=action==='drafts'?'draft':'live';table();return}
+ if(action==='overview'){overview();return}
+ if(action==='preview'){preview();return}
+ if(action==='export'){csv();return}
+ if(action==='plan'){
+   const drafts=data.talks.filter(t=>!t.live);
+   show('План подготовки','<p class="muted">Проверьте черновики перед публикацией. Осталось '+drafts.length+'.</p><div class="list">'+drafts.map(t=>'<button data-edit-talk="'+t.id+'">'+esc(t.title)+'<small>'+fmt(t.start)+' · '+esc(t.place)+'</small></button>').join('')+'<button data-action="preview">Открыть программу для гостей</button></div>');return
+ }
+ if(action==='summary'){
+  const rooms=[...new Set(data.talks.map(t=>t.place))];
+  show('Сводка по залам','<p class="muted">Учитываются только опубликованные выступления.</p><div class="list">'+rooms.map(room=>{
+   const talks=data.talks.filter(t=>t.live&&t.place===room),mins=talks.reduce((acc,t)=>acc+(Date.parse(t.end+'Z')-Date.parse(t.start+'Z'))/60000,0);
+   return '<article><b>'+esc(room||'Место не указано')+'</b><small>Выступлений — '+talks.length+' · '+mins+' мин</small></article>'
+  }).join('')+'</div>');return
+ }
+ if(action==='profile'){show('Ирина Рябинина','<p class="muted">Организатор конференции</p><div class="list"><button data-action="prefs">Параметры мероприятия</button><button data-action="help">Справка</button><button data-action="reset">Сбросить изменения</button></div>');return}
+ if(action==='help'){show('Управление программой','<p class="note">Добавляйте выступления, назначайте спикеров и залы. Флажок «Опубликовано» включает выступление в программу для гостей.</p><p>Изменения хранятся в этом браузере. В меню «Настройки» можно вернуть исходные данные.</p><div class="actions"><button data-action="preview" class="primary">Программа для гостей</button></div>');return}
+ if(action==='reset'){form('Вернуть исходное расписание?','Изменения программы в этом браузере будут потеряны.','',()=>{data=seed();view='talks';clear();save('Исходные данные восстановлены')},false,'Сбросить');return}
+ if(action==='prefs'){
+ form('Конференция','При смене часового пояса местное время выступлений останется прежним.',field('Название *',textField('name',data.name,true),true)+field('Часовой пояс','<select name="zone">'+['Asia/Yakutsk','Europe/Moscow','Asia/Irkutsk','Asia/Novosibirsk','Asia/Vladivostok'].map(zone=>'<option '+(zone===data.zone?'selected':'')+'>'+zone+'</option>').join('')+'</select>',true),v=>{if(!v.name)return 'Укажите название.';Object.assign(data,v);save('Изменения сохранены')});return
+ }
+ if(action==='find'){
+  show('Поиск по разделам','<div style="margin:16px 0"><input id="lookup" type="search" aria-label="Найти" placeholder="Выступление, спикер или раздел…"></div><div class="list" id="hits"></div>');
+  const entries=[...data.talks.map(t=>['data-edit-talk="'+t.id+'"',t.title,speaker(t)]),...Array.from(document.querySelectorAll('nav button'),b=>['data-action="'+b.dataset.action+'"',b.textContent,'Раздел'])];
+  el('lookup').oninput=()=>el('hits').innerHTML=entries.filter(([,a,b])=>(a+b).toLowerCase().includes(el('lookup').value.toLowerCase())).map(([attr,a,b])=>'<button '+attr+'>'+esc(a)+'<small>'+esc(b)+'</small></button>').join('')||'<p>Ничего не найдено.</p>';el('lookup').oninput()
+ }
+}
+el('menu').onclick=()=>document.body.classList.add('open');el('shade').onclick=()=>document.body.classList.remove('open');
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeColumns();document.body.classList.remove('open')}});
+document.addEventListener('click',e=>{
+ if(!e.target.closest('#cols,#columns'))closeColumns();
+ const b=e.target.closest('button');if(!b)return;
+ if(b.hasAttribute('data-close'))modal.close();
+ else if(b.dataset.action)run(b.dataset.action);
+ else if(b.dataset.tab)go(b.dataset.tab);
+ else if(b.dataset.editTalk){modal.close();go('talks');edit(+b.dataset.editTalk)}
+ else if(b.hasAttribute('data-date')){const input=b.previousElementSibling.querySelector('input');input.focus();if(input.showPicker)input.showPicker()}
+ else if(b.id==='sort'){sort=sort>0?-1:1;table()}
+ else if(b.id==='add'||b.id==='addItem')edit();
+ else if(b.dataset.tool){const id=+b.dataset.row;if(b.dataset.tool==='edit')edit(id);else if(b.dataset.tool==='qr')qr(find(view,id));else removeItem(id)}
+});
+update();
+</script>
+</body>
+</html>

@@ -1,4 +1,5 @@
-import { en, frame, langLink, params, projects, tt, tr, url, esc, saved } from './state.js'
+import { demoOrigin } from './domains.js'
+import { base, en, frame, langLink, params, projects, tt, tr, url, esc, saved } from './state.js'
 import { checks, facetLabel, getFilters, writeFilters } from './filter.js'
 import { brand } from './polar.js'
 import { cover } from './covers.js'
@@ -33,15 +34,13 @@ export const ico = (n) =>
   '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' + symbols[n] + '"/></svg>'
 const paperHeader = (active = 1) => `<header>
 <a class="brand row" href="${url('home')}"><span class="shark">${brand}</span>ArcForgeLab</a>
-<nav class="row">${[
-  ['chart', 'Комплекс', 'Facility'],
-  ['work', 'Проекты', 'Projects'],
-  ['about', 'Обо мне', 'About'],
-]
-  .map(([s, a, b], i) => `<a href="${url(s)}" class="${active === i ? 'active' : ''}">${tr(a, b)}</a>`)
-  .join('')}</nav>
+<nav class="row">
+<a href="${url('work')}" class="${active === 1 ? 'active' : ''}">${tr('Проекты', 'Projects')}</a>
+<a href="${base}${en ? 'en' : 'ru'}/articles/">${tr('Статьи', 'Articles')}</a>
+<a href="${demoOrigin}/${en ? 'en' : 'ru'}/">${tr('Демо', 'Demos')}</a>
+</nav>
 <div class="actions row"><span class="lang"><a href="${langLink(false)}" class="${en ? '' : 'active'}">RU</a><i>/</i><a href="${langLink(true)}" class="${en ? 'active' : ''}">EN</a></span>
-<a class="hire row" href="${url('about')}">${tr('Обсудить роль', 'Discuss a role')} ${ico('out')}</a><a class="mobile" href="${url(frame === 'menu' ? 'home' : 'menu')}" aria-label="Menu">${ico(frame === 'menu' ? 'cross' : 'menu')}</a></div></header>`
+<a class="hire row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a><a class="mobile" href="${url(frame === 'menu' ? 'home' : 'menu')}" aria-label="Menu">${ico(frame === 'menu' ? 'cross' : 'menu')}</a></div></header>`
 const index = (p) => 'AFL ' + String(projects.indexOf(p) + 1).padStart(3, '0')
 const tabs = (label, content, active = 1) =>
   `<div class="board paper ${label}"><div class="shell">${paperHeader(active)}${content}</div></div>`

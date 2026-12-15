@@ -1,6 +1,7 @@
 import { projects } from './projects.js'
 export { projects }
-export const origin = 'https://arcforgelab.ru'
+import { homeOrigin, techOrigin } from './domains.js'
+export const origin = techOrigin
 export const byId = (id) => projects.find((p) => p.id === id)
 export const num = (n) => String(n).padStart(2, '0')
 export const esc = (value) =>
@@ -41,18 +42,18 @@ export const tr = (a, b) => (en ? b : a)
 export const tt = (pair) => pair[Number(en)]
 export const language = () => tr('ru', 'en')
 const viewPaths = {
-  home: '',
   chart: 'complex/',
   work: 'work/',
   list: 'work/list/',
   graph: 'work/graph/',
-  about: 'about/',
   selection: 'work/selection/',
   menu: 'menu/',
 }
 const dynamic = { lab: 'complex/', experiment: 'experiments/', project: 'work/' }
 export const catalogue = () => ['work', 'list', 'graph'].includes(frame)
 export function url(name, key = '', english = en, search = '') {
+  if (name === 'home' || name === 'about')
+    return homeOrigin + (english ? '/en/' : '/ru/') + (name === 'about' ? 'about/' : '')
   const query = new URLSearchParams(search)
   if (name === 'graph' && key) query.set('node', key)
   if (name === 'work' && /^d[1-7]$/.test(key)) query.set('dept', key[1])
@@ -99,11 +100,8 @@ export function shortlist() {
   return [...new Set(ids)].map(byId).filter(Boolean)
 }
 export function metadata() {
-  const full = tr('Илья Христофоров', 'Ilya Khristoforov')
   const titles = {
-    home: full + tr(' — Backend-инженер и архитектор систем', ' — Backend Engineer & Systems Architect'),
-    about: tr('Обо мне — ', 'About me — ') + full,
-    work: tr('Архив исследований', 'Research archive'),
+    work: tr('Проекты', 'Projects'),
     list: tr('Реестр проектов', 'Project registry'),
     chart: tr('Семь отделов', 'Seven departments'),
     selection: tr('Подборка для встречи', 'Interview shortlist'),
@@ -121,23 +119,44 @@ export function metadata() {
           : titles[frame]
   const descriptions = {
     menu: tr('Навигация по портфолио Ильи Христофорова.', 'Browse Ilya Khristoforov’s portfolio.'),
-    selection: tr('Соберите подборку проектов для обсуждения на встрече.', 'Select projects to discuss at a meeting.'),
-    list: tr('Список проектов с фильтрами по технологиям и направлениям.', 'Filter the project list by technology and discipline.'),
-    home: tr('Заказать разработку у Ильи Христофорова. Проектирую backend и API, связываю сервисы и настраиваю инфраструктуру. Обсудить проект можно в Telegram.', 'Hire Ilya Khristoforov for backend development, API design, integrations and infrastructure. Explore my work and discuss your project on Telegram.'),
-    work: tr('Проекты Ильи Христофорова. Задачи, архитектурные решения и результаты разработки веб-сервисов, мобильных приложений и инфраструктуры.', 'Explore Ilya Khristoforov’s software projects, architecture decisions and results across web, mobile and infrastructure.'),
-    graph: tr('Интерактивная карта связей между проектами и технологиями ArcForgeLab.', 'Explore connections between ArcForgeLab projects and technologies on an interactive map.'),
-    chart: tr('Семь направлений работы Ильи Христофорова от проектирования продукта до мониторинга и экспериментов.', 'Explore seven areas of my work, from product design to monitoring and experiments.'),
-    lab: title + tr('. Проекты и инженерные решения Ильи Христофорова.', '. Projects and engineering decisions by Ilya Khristoforov.'),
+    selection: tr(
+      'Соберите подборку проектов для обсуждения на встрече.',
+      'Select projects to discuss at a meeting.',
+    ),
+    list: tr(
+      'Список проектов с фильтрами по технологиям и направлениям.',
+      'Filter the project list by technology and discipline.',
+    ),
+    work: tr(
+      'Проекты Ильи Христофорова. Задачи, архитектурные решения и результаты разработки веб-сервисов, мобильных приложений и инфраструктуры.',
+      'Explore Ilya Khristoforov’s software projects, architecture decisions and results across web, mobile and infrastructure.',
+    ),
+    graph: tr(
+      'Интерактивная карта связей между проектами и технологиями ArcForgeLab.',
+      'Explore connections between ArcForgeLab projects and technologies on an interactive map.',
+    ),
+    chart: tr(
+      'Семь направлений работы Ильи Христофорова от проектирования продукта до мониторинга и экспериментов.',
+      'Explore seven areas of my work, from product design to monitoring and experiments.',
+    ),
+    lab:
+      title +
+      tr(
+        '. Проекты и инженерные решения Ильи Христофорова.',
+        '. Projects and engineering decisions by Ilya Khristoforov.',
+      ),
   }
   return {
     title: title + ' | ArcForgeLab',
     description:
       frame === 'project' || frame === 'experiment'
-        ? (frame === 'experiment' ? tr('Интерактивный опыт. ', 'Interactive experiment. ') : '') + tt(project.summary)
-        : descriptions[frame] ?? tr(
+        ? (frame === 'experiment' ? tr('Интерактивный опыт. ', 'Interactive experiment. ') : '') +
+          tt(project.summary)
+        : (descriptions[frame] ??
+          tr(
             'Илья Христофоров. Проектирую API, пишу код и отвечаю за инфраструктуру цифровых продуктов. Портфолио, инженерные решения и интерактивные эксперименты.',
             'Ilya Khristoforov. I design APIs, write code and operate digital products. Explore my projects, engineering decisions and interactive experiments.',
-          ),
+          )),
     canonical: origin + url(frame, frame === 'graph' ? '' : arg, en).slice(base.length - 1),
   }
 }

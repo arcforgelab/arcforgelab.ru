@@ -2,7 +2,9 @@ import { createServer } from 'node:http'
 import { readFile, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import { resolve, sep, extname } from 'node:path'
-const root = fileURLToPath(new URL('dist/', import.meta.url))
+const dir = { home: 'dist', tech: 'dist-tech', demos: 'dist-demos' }[process.env.EDITION || 'home']
+if (!dir) throw Error('EDITION must be home, tech or demos')
+const root = fileURLToPath(new URL(dir + '/', import.meta.url))
 const base = process.env.BASE_PATH || '/'
 const port = Number(process.env.PORT || 4173)
 const types = {
@@ -12,6 +14,11 @@ const types = {
   '.png': 'image/png',
   '.txt': 'text/plain',
   '.xml': 'application/xml',
+  '.woff': 'font/woff',
+  '.woff2': 'font/woff2',
+  '.svg': 'image/svg+xml',
+  '.jpg': 'image/jpeg',
+  '.webm': 'video/webm',
 }
 const local = 'http://127.0.0.1:' + port
 const server = createServer(async (req, res) => {

@@ -69,7 +69,7 @@ export function archive() {
   return tabs(
     'archive',
     `<div class="archivehead spread">
-  <h1>${tr('Архив исследований', 'Research archive')}</h1>
+  <h1>${tr('Проекты', 'Projects')}</h1>
   <a class="collect row" aria-label="${tr('Открыть подборку', 'Open shortlist')}" href="${url('selection')}">${ico('bookmark')}${tr('Подборка', 'Shortlist')} <em>${saved.size}</em></a></div>
   <div class="tools row"><label class="finder row">${ico('search')}<input id="lookup" maxlength="200" type="search" aria-label="${tr('Поиск проектов', 'Project search')}" placeholder="${tr('Найти проект, технологию или задачу', 'Find a project, technology or challenge')}"><kbd>/</kbd></label>${viewLinks(frame)}</div>
   <div class="catalog"><aside class="filters" id="facets"><div class="filterhead spread"><b class="row">${ico('filter')}${tr('Фильтры', 'Filters')}</b><button class="label clear" data-clear hidden>${tr('Сбросить', 'Reset')}</button></div>

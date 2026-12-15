@@ -46,12 +46,6 @@ try {
   /* Ignore corrupted preferences. */
 }
 
-function adjustArt() {
-  const el = root.querySelector('.mobileArt svg')
-  if (!el) return
-  el.setAttribute('viewBox', innerWidth >= 540 ? '220 0 1220 900' : '632 25 808 844')
-  el.setAttribute('preserveAspectRatio', innerWidth >= 540 ? 'xMaxYMax slice' : 'xMidYMid meet')
-}
 function remember() {
   history.replaceState({ ...history.state, scroll: window.scrollY }, '')
 }
@@ -81,7 +75,6 @@ function mount({ first = false, replace = false, scroll = 0 } = {}) {
   if (!first || replace || params.size || saved.size || frame === 'selection' || frame === 'project')
     root.innerHTML = renderPage()
   updateHead()
-  if (frame === 'home') adjustArt()
   if (frame === 'experiment') mountExperiment(root.querySelector('#exp'), arg, language())
   if (frame === 'graph') ocean.mount()
   if (frame === 'work' || frame === 'list') initArchive()
@@ -215,7 +208,6 @@ window.addEventListener('popstate', () => {
   }
   mount({ scroll: history.state?.scroll || 0 })
 })
-window.addEventListener('resize', adjustArt)
 window.addEventListener('pagehide', remember)
 window.addEventListener('keydown', (e) => {
   if (
@@ -233,16 +225,7 @@ window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') root.querySelector('.note:not([hidden]) button')?.click()
   if (e.key === 'Escape' && frame === 'menu') root.querySelector('.brand')?.click()
 })
-let alias = location.pathname.slice(base.length).replace(/(?:index\.html|\/)$/, '')
-const legacy = alias === '' || alias === 'work' || alias === 'work/'
-if (legacy) {
-  const lang = read('arcforgelab:lang') || (navigator.language?.toLowerCase().startsWith('ru') ? 'ru' : 'en')
-  history.replaceState(
-    {},
-    '',
-    url(alias ? 'work' : 'home', '', lang === 'en', location.search) + location.hash,
-  )
-} else if (location.pathname.endsWith('/index.html')) {
+if (location.pathname.endsWith('/index.html')) {
   history.replaceState({}, '', location.pathname.slice(0, -10) + location.search + location.hash)
 }
-mount({ first: true, replace: legacy })
+mount({ first: true })

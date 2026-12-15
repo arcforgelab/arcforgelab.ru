@@ -1,26 +1,22 @@
-import { frame, arg, base, url, projects, experiments, departments, tr, tt, num, byId } from './state.js'
-import { art, ico, tags, tabs, arrow, bookmark, years, status, index, paperHeader } from './ui.js'
-import { printArt, mark } from './polar.js'
+import { demoOrigin, demoFor } from './domains.js'
+import {
+  frame,
+  arg,
+  language,
+  base,
+  url,
+  projects,
+  experiments,
+  departments,
+  tr,
+  tt,
+  num,
+  byId,
+} from './state.js'
+import { art, ico, tags, tabs, arrow, bookmark, years, status, index } from './ui.js'
+import { mark } from './polar.js'
 import { archive, selection } from './archive.js'
 import { ocean } from './ocean.js'
-function poster() {
-  return (
-    `<div class="board paper poster ">
-<div class="desktopArt" aria-hidden="true">${printArt('day')}</div>
-<div class="shell">${paperHeader(0)}<div class="posterbody">
-<div class="headline">
-<div class="eyeline row">${ico('pin')} ${tr('Якутск, Россия', 'Yakutsk, Russia')}</div>
-<h1>${tr('Илья<br>Христофоров', 'Ilya<br>Khristoforov')}</h1>
-<h2>${tr('Backend-инженер и архитектор систем', 'Backend Engineer & Systems Architect')}</h2>
-<p>${tr('Разрабатываю backend на заказ. Проектирую API, связываю сервисы и&nbsp;настраиваю инфраструктуру.', 'I build custom backends, design APIs, integrate services and set up infrastructure.')}</p>
-<div class="ctas row"><a class="primary row" href="${url('chart')}">${tr('Исследовать комплекс', 'Explore the facility')} ${ico('down')}</a>
-<a class="link row" href="https://t.me/ArcForgeLab">${tr('Обсудить проект', 'Discuss a project')} ${ico('out')}</a></div>
-</div></div></div>
-<a aria-label="${tr('Семь отделов', 'Seven departments')}" class="mobileArt"  href="${url('chart')}">${printArt('day', true).replaceAll('id="', 'id="mobile-').replaceAll('url(#', 'url(#mobile-')}</a>
-</div>` + chart(true)
-  )
-}
-
 const questions = [
   [
     'Что меняется в цехе, когда магазин исправляет заказ?',
@@ -80,7 +76,7 @@ ${d === 1 ? `<a class="extra-lab row" href="${url('experiment', 'efestgame')}">$
     0,
   )
 }
-function chart(inline = false) {
+function chart() {
   const depths = ['014', '042', '058', '085', '120', '165', '240']
   const paths = [
     'M-14 21Q54 -4 166 19T513 -18V172H-12Z',
@@ -114,22 +110,7 @@ function chart(inline = false) {
        `<a title="${tt(departments[i])}" aria-label="${tt(departments[i])}" style="left:${x / 4.8}%;top:${y / 4.8}%" class="level" href="${url('lab', i + 1)}">${num(i + 1)}</a>`,
    )
    .join('')}</div></div>`
-  if (inline)
-    return `<section class="chart paper chart-inline"><div class="shell">${panel.replace('<h1>', '<h2>').replace('</h1>', '</h2>')}</div></section>`
   return tabs('chart', panel, 0)
-}
-function about() {
-  return tabs(
-    'about',
-    `<div class="casegrid who"><figure class="portrait"><img src="${base}assets/portrait.png" width="912" height="912" alt="${tr('Илья Христофоров', 'Ilya Khristoforov')}"><figcaption class="mono">ArcForgeLab &nbsp; / &nbsp; ${tr('Якутск', 'Yakutsk')} · UTC+9</figcaption></figure><div>
- <div class="kicker label">${tr('Илья Христофоров', 'Ilya Khristoforov')}</div>
- <h1>${tr('Давайте<br>знакомиться', 'Let’s talk')}</h1>
- <p>${tr('Мне интересно, как устроены сложные вещи. Например, как сохранить общее расписание двух цехов или доставить видео зрителю, когда пропадает связь.', 'I like figuring out how complex things work. How do two workshops stay on the same schedule? How do you keep video playing on an unreliable connection?')}</p>
- <p>${tr('Помогаю командам разобраться в задаче, спроектировать систему и довести её до запуска. Остаюсь рядом, когда приходят первые пользователи.', 'I help teams define the problem, design a system and get it into production. I stay involved when the first users arrive.')}</p>
- <div class="ctas row"><a class="primary row" href="https://t.me/ArcForgeLab">${tr('Обсудить роль', 'Discuss a role')}${ico('out')}</a><a class="link row" href="https://github.com/arcforgelab">GitHub ${ico('out')}</a></div><a class="email" href="https://t.me/ArcForgeLab">Telegram · @ArcForgeLab</a>
- </div></div>`,
-    2,
-  )
 }
 function menu() {
   return tabs(
@@ -142,7 +123,10 @@ function menu() {
       ['about', 'Обо мне', 'About'],
     ]
       .map(([s, a, b]) => `<a class="spread" href="${url(s)}">${tr(a, b)} ${ico('out')}</a>`)
-      .join('')}</div>`,
+      .join(
+        '',
+      )}<a class="spread" href="${base}${language()}/articles/">${tr('Статьи', 'Articles')} ${ico('out')}</a>
+      <a class="spread" href="${demoOrigin}/${language()}/">${tr('Демо', 'Demos')} ${ico('out')}</a></div>`,
     0,
   )
 }
@@ -214,6 +198,11 @@ function project() {
         b.tech.filter((x) => p.tech.includes(x)).length - a.tech.filter((x) => p.tech.includes(x)).length,
     )
     .slice(0, 2)
+  const external = {
+    efestgame: 'https://e-festgame.ru/',
+    hoppo: 'https://www.rustore.ru/catalog/app/com.smartom.sakhahoppokidstube',
+    uzorutum: 'https://uzorutum.ru/',
+  }[p.id]
   const stage = [index(p), p.years.length ? years(p) : '', status(p)]
     .filter(Boolean)
     .join(' &nbsp; / &nbsp; ')
@@ -223,7 +212,7 @@ function project() {
  <a data-back class="row back" href="${url('work')}">${ico('left')}${tr('К архиву', 'Back to archive')}</a>
  <div class="row case-actions"><a class="row back" href="${ocean.projectLink(p)}">${ico('graph')}${tr('На карте', 'View graph')}</a>${bookmark(p)}</div></div>
  <div class="casegrid"><section><div class="label kicker">${stage}</div>
- <h1>${tt(p.title)}</h1><p class="summary">${tt(p.summary)}</p>${tags(p)}</section>
+ <h1>${tt(p.title)}</h1><p class="summary">${tt(p.summary)}</p>${tags(p)}${external ? `<a class="row link demo-jump" href="${external}">${p.id === 'hoppo' ? tr('Приложение в RuStore', 'App on RuStore') : tr('Сайт проекта', 'Visit website')} ${ico('out')}</a>` : ''}${demoFor[p.id] ? `<a class="row link demo-jump" href="${demoOrigin}/${demoFor[p.id]}/">${tr('Демо интерфейса', 'Interface demo')} ${ico('out')}</a>` : ''}</section>
  <div class="blueprint"><div data-cover>${art(p)}</div><button class="layers row" data-xray aria-pressed="false">${ico('layer')} ${tr('Слои', 'Layers')} <kbd>X</kbd></button></div></div>
  <div class="profile strip"><div class="label">${tr('Моя работа', 'My work')}</div><h3>${tt(p.role)}</h3></div>
  <div class="casegrid lower"><div><div class="kicker label">${tr('Инженерное решение', 'Engineering decision')}</div>
@@ -236,20 +225,18 @@ function project() {
   )
 }
 const pages = {
-  home: poster,
   chart,
   lab,
   work: archive,
   list: archive,
   graph: () => ocean.page(),
   project,
-  about,
   experiment,
   selection,
   menu,
 }
 export function renderPage() {
   const footer = `<footer class="site-footer"><div class="shell spread"><a class="row" href="${url('home')}">ArcForgeLab</a><a href="${url('graph')}">${tr('Экосистема', 'Ecosystem')}</a>
- <a class="row" href="${url('about')}">${tr('Обсудить роль', 'Discuss a role')} ${ico('out')}</a></div></footer>`
+ <a class="row" href="${url('chart')}">${tr('Комплекс', 'Facility')}</a><a class="row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a></div></footer>`
   return pages[frame]() + footer
 }
