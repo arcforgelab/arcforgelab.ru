@@ -103,3 +103,14 @@ test('demo sites use only sample data and local assets', async () => {
     )
   }
 })
+test('the demo return link keeps the chosen language', async () => {
+  for (const project of selected) {
+    for (const [site, path] of [
+      [homeOrigin, '/en/'],
+      [techOrigin, '/en/work/' + project.id + '/'],
+    ]) {
+      const entry = await load(site, path)
+      assert.ok(entry.includes(demoOrigin + '/' + demoFor[project.id] + '/?lang=en'), path)
+    }
+  }
+})

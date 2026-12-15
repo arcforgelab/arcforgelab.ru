@@ -434,15 +434,22 @@ footer .logo {
 @media (min-width: 1761px) {
   .hero {
     max-width: none;
+    min-height: 56vw;
   }
-  .polar {
-    width: 1760px;
-    left: auto;
-    right: calc((100vw - 1760px) / 2);
-    mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+  .hero .heading {
+    padding-top: 6.5vw;
   }
-  .hero {
-    background: linear-gradient(var(--paper) 0 77%, var(--deep) 99%);
+  .hero .wrap {
+    width: 83%;
+    max-width: 1680px;
+  }
+}
+@media (min-width: 2200px) {
+  .hero .heading {
+    padding-top: 9vw;
+  }
+  .heading h1 {
+    font-size: 4.7vw;
   }
 }
 @media (max-width: 1100px) {
@@ -709,7 +716,7 @@ footer .logo {
     bottom: -4%;
   }
   .mobile-sea {
-    height: 74vw;
+    height: 99vw;
     max-height: none;
   }
 }

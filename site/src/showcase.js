@@ -94,7 +94,7 @@ export function showcase(kind, lang, id = '') {
         return `<article class="feature"><a class="illustration" aria-label="${esc(project.title[at])}" href="${detail}">${cover(project)}</a>
       <p class="eyebrow">${label[at]}</p><h3><a href="${detail}">${project.title[at]} ${arrow}</a></h3>
       <p>${story[at]}</p><p class="role">${role[at]}</p>
-      <div class="case-links"><a href="${detail}">${t('Разбор проекта', 'Case study')} ${arrow}</a><a href="${demoOrigin}/${demoFor[id]}/">${demo[at]} ${arrow}</a></div></article>`
+      <div class="case-links"><a href="${detail}">${t('Разбор проекта', 'Case study')} ${arrow}</a><a href="${demoOrigin}/${demoFor[id]}/${alt ? '?lang=en' : ''}">${demo[at]} ${arrow}</a></div></article>`
       })
       .join('')}</div></div></section>`
   const author = () => `<section class="bio wrap" id="contact">

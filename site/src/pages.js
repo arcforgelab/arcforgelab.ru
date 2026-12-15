@@ -212,7 +212,7 @@ function project() {
  <a data-back class="row back" href="${url('work')}">${ico('left')}${tr('К архиву', 'Back to archive')}</a>
  <div class="row case-actions"><a class="row back" href="${ocean.projectLink(p)}">${ico('graph')}${tr('На карте', 'View graph')}</a>${bookmark(p)}</div></div>
  <div class="casegrid"><section><div class="label kicker">${stage}</div>
- <h1>${tt(p.title)}</h1><p class="summary">${tt(p.summary)}</p>${tags(p)}${external ? `<a class="row link demo-jump" href="${external}">${p.id === 'hoppo' ? tr('Приложение в RuStore', 'App on RuStore') : tr('Сайт проекта', 'Visit website')} ${ico('out')}</a>` : ''}${demoFor[p.id] ? `<a class="row link demo-jump" href="${demoOrigin}/${demoFor[p.id]}/">${tr('Демо интерфейса', 'Interface demo')} ${ico('out')}</a>` : ''}</section>
+ <h1>${tt(p.title)}</h1><p class="summary">${tt(p.summary)}</p>${tags(p)}${external ? `<a class="row link demo-jump" href="${external}">${p.id === 'hoppo' ? tr('Приложение в RuStore', 'App on RuStore') : tr('Сайт проекта', 'Visit website')} ${ico('out')}</a>` : ''}${demoFor[p.id] ? `<a class="row link demo-jump" href="${demoOrigin}/${demoFor[p.id]}/${language() === 'en' ? '?lang=en' : ''}">${tr('Демо интерфейса', 'Interface demo')} ${ico('out')}</a>` : ''}</section>
  <div class="blueprint"><div data-cover>${art(p)}</div><button class="layers row" data-xray aria-pressed="false">${ico('layer')} ${tr('Слои', 'Layers')} <kbd>X</kbd></button></div></div>
  <div class="profile strip"><div class="label">${tr('Моя работа', 'My work')}</div><h3>${tt(p.role)}</h3></div>
  <div class="casegrid lower"><div><div class="kicker label">${tr('Инженерное решение', 'Engineering decision')}</div>
