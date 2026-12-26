@@ -1,35 +1,32 @@
-// All portfolio copy below is public. Examples use invented inputs only.
+import { articleFor } from './domains.js'
+
+// These two stories have an interactive model on the landing page.
+// Each demo is a separate example interface with fictional data.
 export const selected = [
   {
     id: 'efestgame',
-    label: ['Платформа для мероприятий', 'Event platform'],
-    story: [
-      'Участник может выйти и вернуться по тому же QR-пропуску. Если показать его дважды подряд на входе, сканер заметит повтор.',
-      'An attendee can leave and return with the same QR pass. A second scan at the entrance without an exit is flagged as a duplicate.',
-    ],
+    question: ['Когда один билет сработает дважды?', 'When can you reuse the same ticket?'],
     role: [
-      'Спроектировал архитектуру и API. Разрабатывал кабинет организатора и сайт участника.',
-      'I designed the architecture and APIs and worked on the organiser dashboard and attendee site.',
+      'Спроектировал API для проверки пропусков на фестивалях. Сервис проверяет последнюю отметку о проходе и разрешает вернуться только после выхода.',
+      'I designed the pass API for festival organisers. It checks the last gate event and only lets a guest return after an exit.',
     ],
+    article: ['Как устроен пропуск', 'How the pass works'],
     demo: ['Демо расписания', 'Schedule demo'],
   },
   {
     id: 'hoppo',
-    label: ['Детская видеоплатформа', 'Children’s video platform'],
-    story: [
-      'Дети смотрят видео на якутском языке. На одном планшете можно переключаться между профилями, у каждого зрителя своя подборка.',
-      'Children watch videos in the Sakha language. Each viewer gets a personal selection, even when several profiles share a device.',
-    ],
+    question: ['Как не показать зрителю чужую подборку?', 'How do you keep video lists personal?'],
     role: [
-      'Работал над API, кэшированием подборок и доставкой видео по частям через HLS.',
-      'I worked on the API, profile-specific caching and segmented video delivery over HLS.',
+      'В SmartOm работал над детской видеотекой на якутском языке. Включил профиль и фильтры в ключ кэша, чтобы разделить подборки зрителей.',
+      'At SmartOm, I built APIs for a Sakha-language video platform. I keyed the cache by viewer and filters to keep their lists separate.',
     ],
+    article: ['Как разделены подборки', 'How the cache works'],
     demo: ['Демо видеотеки', 'Video library demo'],
   },
 ]
 export const stories = [
   {
-    slug: 'return-pass',
+    slug: articleFor.efestgame,
     project: 'efestgame',
     title: ['Можно ли войти дважды по одному QR-коду?', 'Can you enter twice with the same QR code?'],
     intro: [
@@ -64,7 +61,7 @@ export const stories = [
     ],
   },
   {
-    slug: 'viewer-cache',
+    slug: articleFor.hoppo,
     project: 'hoppo',
     title: ['Как не перепутать подборки двух зрителей', 'Keeping two viewers’ recommendations separate'],
     intro: [
@@ -99,7 +96,7 @@ export const stories = [
     ],
   },
   {
-    slug: 'payment-retry',
+    slug: articleFor.uzorutum,
     project: 'uzorutum',
     title: [
       'Как учесть оплату один раз, если уведомлений два',

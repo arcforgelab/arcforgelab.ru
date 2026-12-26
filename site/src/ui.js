@@ -33,14 +33,17 @@ const symbols = {
 export const ico = (n) =>
   '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="' + symbols[n] + '"/></svg>'
 const paperHeader = (active = 1) => `<header>
-<a class="brand row" href="${url('home')}"><span class="shark">${brand}</span>ArcForgeLab</a>
-<nav class="row">
-<a href="${url('work')}" class="${active === 1 ? 'active' : ''}">${tr('Проекты', 'Projects')}</a>
+<a class="brand row" href="${url('home')}"><span class="shark" aria-hidden="true">${brand}</span>ArcForgeLab</a>
+<nav class="row" aria-label="${tr('Навигация', 'Navigation')}">
+<a href="${url('work')}"${active === 1 ? ' aria-current="' + (frame === 'work' ? 'page' : 'location') + '"' : ''}>${tr('Проекты', 'Projects')}</a>
 <a href="${base}${en ? 'en' : 'ru'}/articles/">${tr('Статьи', 'Articles')}</a>
 <a href="${demoOrigin}/${en ? 'en' : 'ru'}/">${tr('Демо', 'Demos')}</a>
 </nav>
-<div class="actions row"><span class="lang"><a href="${langLink(false)}" class="${en ? '' : 'active'}">RU</a><i>/</i><a href="${langLink(true)}" class="${en ? 'active' : ''}">EN</a></span>
-<a class="hire row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a><a class="mobile" href="${url(frame === 'menu' ? 'home' : 'menu')}" aria-label="Menu">${ico(frame === 'menu' ? 'cross' : 'menu')}</a></div></header>`
+<div class="actions row"><span class="lang">
+<a href="${langLink(false)}" lang="ru" hreflang="ru"${en ? '' : ' aria-current="page"'}>RU</a><i aria-hidden="true">/</i>
+<a href="${langLink(true)}" lang="en" hreflang="en"${en ? ' aria-current="page"' : ''}>EN</a></span>
+<a class="hire row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a>
+<a class="mobile" href="${url(frame === 'menu' ? 'home' : 'menu')}" aria-label="${frame === 'menu' ? tr('На главную', 'Home') : tr('Меню', 'Menu')}">${ico(frame === 'menu' ? 'cross' : 'menu')}</a></div></header>`
 const index = (p) => 'AFL ' + String(projects.indexOf(p) + 1).padStart(3, '0')
 const tabs = (label, content, active = 1) =>
   `<div class="board paper ${label}"><div class="shell">${paperHeader(active)}${content}</div></div>`

@@ -1,5 +1,9 @@
-import { homeOrigin } from './domains.js'
+import { homeOrigin, socialProfiles } from './domains.js'
 import { origin, language, tr, byId, frame, arg, metadata, url, esc } from './state.js'
+
+export function socialFile(lang, kind, id) {
+  return [lang, kind, id, 'v5'].filter(Boolean).join('-') + '.png'
+}
 
 export function seo() {
   const { title, description, canonical } = metadata()
@@ -9,15 +13,16 @@ export function seo() {
   const project = article || frame === 'experiment' ? byId(arg) : null
   const label = title.split(' | ')[0]
   const socialTitle = label
-  const file = lang + '-' + frame + (project || frame === 'lab' ? '-' + arg : '') + '-v2.png'
+  const file = socialFile(lang, frame, project || frame === 'lab' ? arg : '')
   const image = origin + '/assets/social/' + file
   const person = {
     '@type': 'Person',
     '@id': homeOrigin + '/#ilya',
     name: tr('Илья Христофоров', 'Ilya Khristoforov'),
     url: url('about'),
-    jobTitle: tr('Backend-инженер и архитектор систем', 'Backend Engineer & Systems Architect'),
-    sameAs: ['https://github.com/arcforgelab', 'https://t.me/ArcForgeLab'],
+    jobTitle: tr('Старший разработчик', 'Senior Software Developer'),
+    worksFor: { '@type': 'Organization', name: 'SmartOm' },
+    sameAs: socialProfiles,
   }
   const site = { '@type': 'WebSite', '@id': origin + '/#site', url: origin + '/', name: 'ArcForgeLab Tech' }
   const page = {

@@ -1,14 +1,14 @@
 import { plate } from './plates.js'
 
-const dk = '#062441',
-  nav = '#0a3864',
-  bl = '#1672ca',
-  lt = '#2199df',
-  mint = '#84d3cb',
-  white = '#f8f6ed',
-  pale = '#c7e6dc',
-  red = '#ff785d',
-  pink = '#ffa77e'
+const dk = '#04152f',
+  nav = '#0b3878',
+  bl = '#0865b8',
+  lt = '#1084e9',
+  mint = '#78d9d8',
+  white = '#fbfcff',
+  pale = '#d4f4f4',
+  copper = '#c77136',
+  pink = '#ecab7e'
 const path = (color, d, attrs = '') => `<path fill="${color}" d="${d}" ${attrs}/>`
 const rect = (color, x, y, w, h, r = 0) =>
   `<rect fill="${color}" x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}"/>`
@@ -28,7 +28,7 @@ const page = (color, rules, detail = true) =>
   many(4, (i) => rect(rules, 13, 34 + i * 8, i === 3 ? 58 : 82, 2)) +
   (detail
     ? rect(pale, 13, 76, 86, 55) +
-      circle(red, 75, 95, 12) +
+      circle(copper, 75, 95, 12) +
       path(bl, 'M13 124L44 92L66 115L80 104L99 127V131H13Z')
     : many(4, (i) => rect(rules, 13, 76 + i * 8, 70, 2)))
 
@@ -40,7 +40,7 @@ const scenes = {
     path(bl, 'M0 131Q104 92 230 145T500 42V255H0Z') +
     path(dk, 'M0 176Q136 115 323 200Q388 228 505 154V253H0Z') +
     place(page(nav, mint, false), 110, 94, -26) +
-    place(page(red, dk, false), 255, 25, 18) +
+    place(page(copper, dk, false), 255, 25, 18) +
     place(page(white, dk), 166, 41, -7) +
     place(path(dk, 'M0 0L49 33L27 35L15 58Z') + path(white, 'M0 0L30 33L28 35L15 58Z'), 346, 123, -15, 0.75) +
     stars(79, 68) +
@@ -50,7 +50,7 @@ const scenes = {
   ritvela: (pat) =>
     rect('#f9b699', 0, 0, 480, 240) +
     circle(white, 344, 88, 68) +
-    path(red, 'M0 121L102 73L231 139L287 98L368 130L480 81L492 253H0Z') +
+    path(copper, 'M0 121L102 73L231 139L287 98L368 130L480 81L492 253H0Z') +
     path(pat, 'M290 131L480 81V212H212Z') +
     rect(dk, 116, 105, 200, 83) +
     path(white, 'M111 111L176 76V112L243 76V112L311 76V181H111Z') +
@@ -75,7 +75,7 @@ const scenes = {
         circle(dk, 84, 34, 9) +
         circle(white, 15, 34, 3) +
         circle(white, 84, 34, 3) +
-        rect(red, 8, 13, 32, 7),
+        rect(copper, 8, 13, 32, 7),
       276,
       138,
       5,
@@ -85,12 +85,12 @@ const scenes = {
   efestgame: (pat) =>
     rect('#0e4ea2', 0, 0, 480, 240) +
     circle(dk, 390, 211, 185) +
-    circle('#2371c1', 102, 8, 144) +
+    circle(lt, 102, 8, 144) +
     path(pat, 'M-5 0L205 240H-10Z') +
     stars(74, 104) +
     stars(399, 56, mint, 0.8) +
-    stars(427, 125, red, 1.3) +
-    stars(99, 190, red, 0.75) +
+    stars(427, 125, copper, 1.3) +
+    stars(99, 190, copper, 0.75) +
     place(
       path(mint, 'M0 0H232V37A16 16 0 0 0 232 69V114H0V69A16 16 0 0 0 0 37Z') +
         stroke(dk, 'M174 0V114', 2, 'stroke-dasharray="4 5"') +
@@ -101,7 +101,7 @@ const scenes = {
     ) +
     place(
       path(white, 'M0 0H232V37A16 16 0 0 0 232 69V114H0V69A16 16 0 0 0 0 37Z') +
-        path(red, 'M0 0H166V114H0V69A16 16 0 0 0 0 37Z') +
+        path(copper, 'M0 0H166V114H0V69A16 16 0 0 0 0 37Z') +
         stroke(dk, 'M166 0V114', 2, 'stroke-dasharray="5 5"') +
         many(12, (i) => rect(dk, 178 + i * 3.8, 14, i % 3 === 0 ? 3 : 1.25, 85)) +
         place(
@@ -117,7 +117,7 @@ const scenes = {
     ) +
     many(10, (i) =>
       place(
-        rect([white, red, mint][i % 3], 0, 0, 4, 10),
+        rect([white, copper, mint][i % 3], 0, 0, 4, 10),
         40 + i * 43,
         i % 2 === 0 ? 28 + Math.sin(i) * 22 : 208 + Math.cos(i) * 20,
         i * 29,
@@ -141,14 +141,14 @@ const scenes = {
       many(16, (i) => rect(dk, 12 + i * 4.2, 87, i % 3 === 0 ? 3 : 1.5, 21))
     const card =
       rect(nav, 0, 5, 139, 80, 9) +
-      rect(red, 0, 0, 139, 80, 9) +
+      rect(copper, 0, 0, 139, 80, 9) +
       path(pat, 'M25 80Q84 67 129 0H131Q139 0 139 10V70Q139 80 129 80Z') +
       rect(white, 13, 16, 34, 7, 2) +
       many(4, (i) => rect(dk, 13 + i * 21, 58, 13, 4, 2)) +
       circle(white, 101, 25, 12) +
       circle(dk, 115, 25, 12)
     const reward =
-      circle(nav, 0, 4, 24) + circle('#ffd18d', 0, 0, 24) + circle(red, 0, 0, 18) + stars(0, 0, white, 0.98)
+      circle(nav, 0, 4, 24) + circle('#ffd18d', 0, 0, 24) + circle(copper, 0, 0, 18) + stars(0, 0, white, 0.98)
     return (
       rect('#ace4d9', 0, 0, 480, 240) +
       circle('#79c9c3', 139, 33, 144) +
@@ -175,7 +175,7 @@ const scenes = {
     path('#075090', 'M-5 173Q60 140 124 199Q207 250 324 128Q396 55 495 97L495 250H-5Z') +
     path(dk, 'M-5 199Q62 151 137 215Q208 258 347 146Q432 71 495 130V250H-5Z') +
     place(
-      path(red, 'M0 0Q45 -34 91 -4Q48 22 1 9L-25 25L-22 -16Z') + circle(dk, 73, -5, 4),
+      path(copper, 'M0 0Q45 -34 91 -4Q48 22 1 9L-25 25L-22 -16Z') + circle(dk, 73, -5, 4),
       317,
       162,
       -25,
@@ -199,11 +199,11 @@ const scenes = {
         circle(white, 0, 0, 83) +
         circle(bl, 0, 0, 68) +
         circle(white, 0, 0, 50) +
-        circle(red, 0, 0, 34) +
+        circle(copper, 0, 0, 34) +
         circle(white, 0, 0, 13) +
         circle(dk, 0, 0, 6) +
         stroke(dk, 'M3 -4L119 -83', 4) +
-        path(red, 'M87 -64L88 -80L120 -101L119 -83L134 -77L107 -58Z'),
+        path(copper, 'M87 -64L88 -80L120 -101L119 -83L134 -77L107 -58Z'),
       219,
       114,
       0,
@@ -226,7 +226,7 @@ const families = {
 }
 const inks = {
   green: [mint, pale, nav, bl, white],
-  coral: [pink, '#ffd5b9', dk, red, white],
+  coral: [pink, '#ffd5b9', dk, copper, white],
   blue: [lt, mint, nav, bl, white],
   navy: [nav, bl, dk, lt, pale],
 }
@@ -247,7 +247,7 @@ const lightDetails = new Set([
 function cover(project, mode = false) {
   const key = project.id
   if (mode) {
-    return plate(key, true, { background: '<rect width="420" height="210" fill="#10489b"/>' })
+    return plate(key, true, { background: '<rect width="420" height="210" fill="#065ba9"/>' })
   }
 
   if (Object.hasOwn(scenes, key)) {
@@ -269,13 +269,13 @@ function cover(project, mode = false) {
     white: illuminated ? white : dk,
     ice: illuminated ? mint : dk,
     dim: illuminated ? lt : nav,
-    signal: key === 'smartom' ? dk : red,
+    signal: key === 'smartom' ? dk : copper,
   }
   const background =
     rect(paper, 0, 0, 420, 210) +
     circle(sun, 310, 34, 105) +
     path(dark ? dk : sun, 'M-6 162Q116 100 252 162T426 99L427 221H-9Z') +
-    path(family === 'coral' ? red : dark ? bl : lt, 'M-6 190Q85 138 261 189T428 141V220H-4Z') +
+    path(family === 'coral' ? copper : dark ? bl : lt, 'M-6 190Q85 138 261 189T428 141V220H-4Z') +
     stars(56, 69, white, 0.65) +
     stars(363, 133, white, 0.85)
   return plate(key, false, { palette, background })

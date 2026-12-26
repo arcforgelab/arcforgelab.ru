@@ -1,4 +1,4 @@
-import { demoOrigin, demoFor } from './domains.js'
+import { articleFor, demoOrigin, demoFor } from './domains.js'
 import {
   frame,
   arg,
@@ -117,10 +117,11 @@ function menu() {
     'mini',
     `<div class="minimal">${[
       ['home', 'На главную', 'Home'],
-      ['chart', 'Комплекс', 'Facility'],
+      ['chart', 'Лаборатория', 'Lab'],
       ['work', 'Проекты', 'Projects'],
       ['graph', 'Связи', 'Graph'],
       ['about', 'Обо мне', 'About'],
+      ['resume', 'Резюме', 'Résumé'],
     ]
       .map(([s, a, b]) => `<a class="spread" href="${url(s)}">${tr(a, b)} ${ico('out')}</a>`)
       .join(
@@ -218,7 +219,9 @@ function project() {
  <div class="casegrid lower"><div><div class="kicker label">${tr('Инженерное решение', 'Engineering decision')}</div>
  <h2>${tt(p.problem)}</h2>
  ${experiments.includes(p.id) ? `<a class="primary row" href="${url('experiment', p.id)}">${tr('Провести эксперимент', 'Try the experiment')} ${ico('right')}</a>` : ''}</div>
- <div class="what"><p>${tt(p.decision)}</p><p>${tt(p.result)}</p><div class="pathrow row">${p.flow.map(tt).join(ico('right'))}</div></div></div>
+ <div class="what"><p>${tt(p.decision)}</p><p>${tt(p.result)}</p>
+ ${articleFor[p.id] ? `<a class="row link case-article" href="${base}${language()}/articles/${articleFor[p.id]}/">${tr('Читать разбор', 'Read the article')} ${ico('right')}</a>` : ''}
+ <div class="pathrow row">${p.flow.map(tt).join(ico('right'))}</div></div></div>
  ${p.history ? `<details class="evolution"><summary>${tr('Как менялся проект', 'Project history')} ${ico('chev')}</summary><ol>${p.history.map((v) => `<li>${tt(v)}</li>`).join('')}</ol></details>` : ''}
  <div class="profile nextq"><div class="label">${tr('Следующий вопрос', 'Next question')}</div><h3>${tt(p.next)}</h3></div>
  <div class="caserel spread"><span class="label">${tr('Похожие проекты', 'Related projects')}</span>${related.map((k) => `<a class="link row" href="${url('project', k.id)}">${tt(k.title)} ${ico('out')}</a>`).join('')}</div>`,
@@ -237,6 +240,6 @@ const pages = {
 }
 export function renderPage() {
   const footer = `<footer class="site-footer"><div class="shell spread"><a class="row" href="${url('home')}">ArcForgeLab</a><a href="${url('graph')}">${tr('Экосистема', 'Ecosystem')}</a>
- <a class="row" href="${url('chart')}">${tr('Комплекс', 'Facility')}</a><a class="row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a></div></footer>`
+ <a class="row" href="${url('chart')}">${tr('Лаборатория', 'Lab')}</a><a class="row" href="${url('resume')}">${tr('Резюме', 'Résumé')} ${ico('out')}</a><a class="row" href="${url('home')}#contact">${tr('Связаться', 'Contact')} ${ico('out')}</a></div></footer>`
   return pages[frame]() + footer
 }

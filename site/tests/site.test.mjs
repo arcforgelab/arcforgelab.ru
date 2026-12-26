@@ -14,6 +14,7 @@ import {
   shortlist,
   metadata,
 } from '../src/state.js'
+import { articleFor } from '../src/domains.js'
 import { getFilters, writeFilters, matching } from '../src/filter.js'
 import { renderPage } from '../src/pages.js'
 import { cover } from '../src/covers.js'
@@ -75,7 +76,9 @@ test('direct views in both languages have static content, canonicals and valid l
         }
         assert.ok(
           lookup(dest.pathname) ||
-            ['ru/articles/', 'en/articles/'].includes(dest.pathname.slice(base.length)),
+            ['', ...Object.values(articleFor).map((slug) => slug + '/')].some(
+              (slug) => dest.pathname === base + (english ? 'en' : 'ru') + '/articles/' + slug,
+            ),
           route + ' → ' + dest.pathname,
         )
       }

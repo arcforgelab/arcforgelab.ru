@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-1080 0 3600 680">
+  <!-- The central 1440 units are the desktop composition. The right 720 form the phone crop. -->
+  <defs>
+    <pattern id="snow" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(24)">
+      <circle cx="1.5" cy="1.5" r=".95" fill="#0865b8" opacity=".55"/>
+    </pattern>
+    <path id="gull" d="M-24-7Q-9-7 0 1 12-10 26-9 13-5 0 7-9-2-24-7" fill="#04152f"/>
+    <path id="fish" d="M-17-7-8-2Q4-9 18-1 7 7-8 2L-17 7-14 0Z"/>
+    <path id="star" d="M0-15Q1-1 14 0 1 1 0 14-1 1-14 0-1-1 0-15"/>
+  </defs>
+
+  <!-- Sky and the connections from the brand pattern. -->
+  <circle cx="1090" cy="307" r="276" fill="#dbf4fa"/>
+  <circle cx="931" cy="212" r="112" fill="#c77136"/>
+  <path fill="#fbfcff" d="M774 167h165l-54 6H744Zm-3 20h96l-59 6h-90Zm113 48 170-9-47 10Z"/>
+  <path fill="none" stroke="#2161a0" stroke-width="1.25" stroke-opacity=".82" d="M686 113h233V44h80m-252 69v85h63v55h82M813 113v-46h-35m141 46v35h79m191-44h109V59h141m-215 45v74h149v-57h125m-200 57v67h60v51h148m-107-175V82m-41 163h135"/>
+  <g fill="#1084e9">
+    <rect x="738" y="104" width="18" height="18" rx="3"/>
+    <rect x="911" y="36" width="16" height="16" rx="3"/>
+    <rect x="1290" y="96" width="16" height="16" rx="3"/>
+    <rect x="1365" y="170" width="16" height="16" rx="3"/>
+    <rect x="801" y="244" width="18" height="18" rx="3"/>
+  </g>
+  <g fill="#78d9d8">
+    <rect x="740" y="191" width="14" height="14" rx="2"/>
+    <rect x="806" y="60" width="14" height="14" rx="2"/>
+    <rect x="1290" y="237" width="16" height="16" rx="2"/>
+    <rect x="1392" y="114" width="14" height="14" rx="2"/>
+  </g>
+  <g fill="#c77136">
+    <rect x="806" y="106" width="14" height="14" rx="2"/>
+    <rect x="1217" y="171" width="14" height="14" rx="2"/>
+    <rect x="1351" y="289" width="14" height="14" rx="2"/>
+  </g>
+  <use xlink:href="#gull" transform="translate(875 137) rotate(-12) scale(.85)"/>
+  <use xlink:href="#gull" transform="translate(849 157) rotate(-4) scale(.45)"/>
+  <use xlink:href="#gull" transform="translate(909 158) rotate(8) scale(.52)"/>
+
+  <!-- Distant ice shelves. -->
+  <path fill="#c5ebf5" d="m706 382 66-46 36 4 73-73 95 38 176-41 45-2 43 24 63-18 37 9 86-70 28-5 135-87 129 61 100 25 72 74 140 33v131H798Z"/>
+  <path fill="#fbfcff" d="m748 358 59-15 75-77-30 51 67-32-37-19-74 70-31 1Zm517-57 36-34 40 6 83-68 31-4 135-89-129 108-33-8-26 34-57 32Z"/>
+  <path fill="#82cedf" d="m688 404 69-42 35-4 70-49 48-1 25-25 88 20 213 39 58-25 50-11 70-52 35 4 41-42 87-9 212 129 90 5 116 69-80 53H742Z"/>
+  <path fill="#1084e9" d="m722 402 75-36 64-49-27 39 48-26 49-17 121 65 165-16 69-44 82-8 46-46-31 48 79-28 59-47 29 27 135 37 62 65 72 33-359 74Z"/>
+  <path fill="#fbfcff" d="m793 367 67-52 50-7-43 12-30 27Zm483-36 51-34 31 1 56-44-48 51-32-2Zm113-27 73-21 53-47-34 38 16 6-33 6Z"/>
+  <path fill="url(#snow)" d="m694 405 145-54-59 51Zm594 23 125-149-26 37 138-46-5 157Z"/>
+  <path fill="#0865b8" d="m700 412 85-31 48-2 45-26 102 13 245 38 98-50 28-2 76-34 41 10 96-28 129 51 78 66-367 36Z"/>
+  <path fill="#fbfcff" d="m661 413 124-23 42 2 60-18 64 8 146 14 218-23 96-4 40 10 174-27-48 83-242 51-446 3Z"/>
+
+  <!-- The sea continues into the project section. -->
+  <path fill="#78d9d8" d="M-1080 482Q-210 520 52 589C363 665 649 634 757 448L705 431 802 405 1032 391 1233 396 1486 369 2520 450V680H-1080Z"/>
+  <path fill="#1084e9" d="M-1080 473Q-210 510 44 601C348 710 655 589 771 457L735 442 864 416 1202 417 1493 382 2520 452V680H-1080Z"/>
+  <path fill="#0752ad" d="M-1080 525Q-193 545 42 627C371 735 674 608 820 471Q996 413 1217 437L1496 406 2520 473V680H-1080Z"/>
+  <path fill="#011c51" d="M-1080 460Q-500 475 0 637Q224 718 543 636C738 585 744 511 930 505Q1264 488 1453 439C1691 387 2000 403 2520 452V680H-1080Z"/>
+  <path fill="#dff8fb" d="m646 444 78-6 23 6-46 5Zm99-24 81-16 43 3-54 11Zm510 2 114-24 91-6-74 17Zm-573 43 36-5-12 7Z"/>
+  <path fill="none" stroke="#78d9d8" stroke-width="2" d="M568 613q99-34 159-102m-69 70 54-40m488-85 183-25m-45 14 114-22M-9 610l102 30"/>
+  <path fill="url(#snow)" d="M-100 567q409 161 749-6Q414 757-100 621Zm851-42 133-83L1484 377v57l-202 30Z"/>
+
+  <!-- Pack ice, above and below the waterline. -->
+  <path fill="#5cc5d8" d="m792 448 200-31 264-4 70 23-30 56-144 42-149-5-136-33Z"/>
+  <path fill="#b6f0ec" d="m791 448 143 9-30 48-36-9Zm161 28 111-6-57 59-49-25Zm135-11 155-10-90 79Z"/>
+  <path fill="#2499ca" d="m904 505 30-48 29 48 40 24Zm113 24 70-64 65 69Zm135 5 90-79 84-19-68 37-26 34Z"/>
+  <path fill="url(#snow)" d="m1034 511 53-46 65 69Zm183-27 66-27-26 45-105 32Z"/>
+  <path fill="#fff" d="m791 448 107-29 114-11 154-7 92 12 68 23-59 16-121 22-101-3-91 11-46-16Z"/>
+  <path fill="#d6f4fa" d="m807 448 124-17 127 11-71 6-70 10Zm250 11 134-22 100-6-33 12-117 22Z"/>
+  <path fill="#85d8e0" d="m934 435 106-12 135 2 72 12-103 16-163-7Z"/>
+
+  <!-- ArcForgeLab shark, drawn in the standing laptop pose. -->
+  <g transform="translate(894 58) scale(1.25)" stroke="#142266" stroke-linejoin="round" stroke-linecap="round" stroke-width="5">
+    <!-- Legs and flippers -->
+    <path fill="#728fdd" d="M112 246q-2 26-13 48l-8 2q-6 2-2 8 11 4 37 0l16-24 48 2 26 23q16 5 43 2 5-2-2-9-10-8-18-47Z"/>
+    <path fill="#455fb3" stroke="none" d="M114 252q-1 16-8 35 14-16 36-12l45 3q30 2 62 15l-13-38Z"/>
+    <path fill="none" d="M136 283q4-9 21-6 34-1 48 12"/>
+    <!-- Hood and dorsal fin -->
+    <path fill="#465fb2" d="M220 46q40 9 68 47 11 14-26 21l-46-35Z"/>
+    <path fill="#2b3d87" d="M111 107q-15 11 0 35l145 24q58-70-21-61Z"/>
+    <path fill="#728fdd" d="M71 40Q62 24 117 10q70-19 107 13 34 28 33 97l-79 53-50-31Q79 107 71 40Z"/>
+    <path fill="#455fb3" stroke="none" d="M206 15q32 18 30 57-1 27-30 41l24 16 25-13q-1-78-49-101Z"/>
+    <path fill="#f8f7fc" stroke="none" d="M73 45q13-14 50-4 31 11 60 18 36 9 21 58l-43 34-34-14Q84 101 73 45Z"/>
+    <path fill="#c9d6fc" stroke="none" d="M112 117q22 18 57 6l-20 26Z"/>
+    <path fill="#142266" stroke="none" d="M88 41q-2-7 9 2 5 9-6 4Z"/>
+    <!-- Eye and grin -->
+    <path fill="#142266" d="M156 35q13-8 32-5 11 2-1 11-10 10-24-1Z"/>
+    <path fill="#fff" stroke="none" d="m162 35 7 1 2 8q-5-2-9-9Zm17 0 7 1-6 5Z"/>
+    <path fill="#fff" stroke-width="4" d="M112 79q17 6 57-11-17 28-49 19Z"/>
+    <path fill="#142266" stroke="none" d="M125 82q3 9 6-2l13-3-6 7 14-10Z"/>
+    <ellipse fill="#fe9da8" stroke="none" cx="197" cy="68" rx="13" ry="7.3" transform="rotate(29 197 68)"/>
+    <!-- Sweatshirt -->
+    <path fill="#2b3d87" d="M116 131q-19 22-19 63l14 18q-9 33-1 41 75 25 137-1 3-5-3-23l30-11q9-39-4-74 18-32-13-35-66-6-106 40-22-25-40-30-12 4 5 12Z"/>
+    <path fill="#202f70" stroke="none" d="M113 217q11 31 71 31 38 1 54-7l5 10q-54 22-130 1-6-8 0-35Z"/>
+    <path fill="none" d="M112 133q14 7 24 20m20-3q61-20 114-6m-158 13-3 23m101-9 14 26 21-8-44 23m-8-14 10 30 39 6"/>
+    <path fill="#728fdd" d="m200 211 12-5 15 24-20 5Z"/>
+    <path fill="#2b3d87" d="m212 206 31-15m-31 15 12 27 21-5"/>
+    <path fill="none" stroke="#fbfcff" stroke-width="7" d="M133 154v20m37-18-1 34"/>
+    <!-- Laptop -->
+    <path fill="#5569a5" d="m39 178 92 3q13 1 12 8l-75 7-42-6Z"/>
+    <path fill="#a7b8df" d="M4 122q-3-7 6-7l62-3q8-1 10 7l21 67 38 1q2 4-6 4l-55 3-54-4Z"/>
+    <path fill="#899bcb" stroke="none" d="m7 122 65 2 21 65-65-2Z"/>
+    <path fill="none" stroke="#fff" stroke-width="3.5" d="m36 147-7 6 11 5m21-11 10 5-7 6m-15-14 2 16"/>
+    <path fill="#728fdd" d="M36 186q3-12 15-3 11 9 20 7 8 6 11 30-23 5-39-9-7-8-7-25Z"/>
+    <path fill="#2b3d87" d="M73 190q12-4 37 1l-1 27-24 3q-9-28-12-31Z"/>
+    <path fill="none" d="M111 191q16-2 31-3"/>
+  </g>
+
+  <!-- A school of fish following the submerged tracks. -->
+  <g fill="none" stroke="#238ae1" stroke-opacity=".55" stroke-width="1.3">
+    <path d="M1179 608h117v-57h140v-43h103m-243 43h-66v-41m159 41v99h111m-64-99v45h98m-870 62h99v-64h133v44h112m-177-44v-29m-68 93v22"/>
+  </g>
+  <g fill="#1084e9">
+    <rect x="1289" y="544" width="14" height="14" rx="2"/>
+    <rect x="756" y="587" width="14" height="14" rx="2"/>
+    <rect x="1382" y="643" width="14" height="14" rx="2"/>
+  </g>
+  <g fill="#c77136">
+    <rect x="1429" y="501" width="14" height="14" rx="2"/>
+    <rect x="890" y="632" width="12" height="12" rx="2"/>
+  </g>
+  <g fill="#78d9d8">
+    <rect x="1289" y="601" width="14" height="14" rx="2"/>
+    <rect x="825" y="588" width="12" height="12" rx="2"/>
+    <use xlink:href="#fish" transform="translate(1044 591) rotate(-10) scale(.86)"/>
+    <use xlink:href="#fish" transform="translate(1088 567) rotate(-6) scale(.65)"/>
+    <use xlink:href="#fish" transform="translate(1091 603) rotate(-8) scale(.57)"/>
+    <use xlink:href="#fish" transform="translate(1132 584) rotate(-10) scale(.72)"/>
+  </g>
+  <path fill="none" stroke="#99d6f3" stroke-width="1.2" stroke-dasharray="3 8" d="M979 626q68 42 209-33m-277 11q56-57 124-51"/>
+  <g fill="#fff">
+    <use xlink:href="#star" transform="translate(794 283) scale(.66)"/>
+    <use xlink:href="#star" transform="translate(1320 392) scale(.78)"/>
+    <use xlink:href="#star" transform="translate(1391 329) scale(.48)"/>
+  </g>
+</svg>

@@ -1,0 +1,40 @@
+@font-face {
+  font-family: Cloick;
+  src: url('../assets/Cloick.woff') format('woff');
+  font-display: swap;
+}
+@font-face {
+  font-family: Sabir;
+  src: url('../assets/Sabir.woff2') format('woff2');
+  size-adjust: 128%;
+  font-display: swap;
+}
+:root {
+  --navy: #04152f;
+  --deep: #011c51;
+  --brand: #1084e9;
+  --blue: #0865b8;
+  --copper: #c77136;
+  --mint: #78d9d8;
+  --paper: #fbfcff;
+  --line: #ceddeb;
+}
+.shark,
+.logo {
+  color: var(--navy);
+}
+.shark svg,
+.logo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.nothing::before,
+.missing::before {
+  content: '';
+  display: block;
+  width: 148px;
+  aspect-ratio: 260 / 188;
+  margin-bottom: 20px;
+  background: url('../assets/rest.svg') center / contain no-repeat;
+}

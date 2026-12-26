@@ -12,6 +12,7 @@ const types = {
   '.css': 'text/css',
   '.js': 'text/javascript',
   '.png': 'image/png',
+  '.pdf': 'application/pdf',
   '.txt': 'text/plain',
   '.xml': 'application/xml',
   '.woff': 'font/woff',

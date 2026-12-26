@@ -1,12 +1,14 @@
 import { build } from 'esbuild'
+import { Resvg } from '@resvg/resvg-js'
 import { cp, mkdir, readFile, rm, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { makeCard } from './cards.mjs'
 import { renderPage } from './src/pages.js'
 import { pages, base, url, esc, setState, metadata, language, projects, byId } from './src/state.js'
-import { seo, headMarkup } from './src/seo.js'
-import { homeOrigin, techOrigin, demoOrigin, telegram } from './src/domains.js'
+import { seo, headMarkup, socialFile } from './src/seo.js'
+import { homeOrigin, techOrigin, demoOrigin, socialProfiles } from './src/domains.js'
+import { career } from './src/career.js'
 import { showcase } from './src/showcase.js'
 import { stories, demos } from './src/editions.js'
 
@@ -23,15 +25,28 @@ for (const [origin, dir] of editions) {
   await rm(dir, { recursive: true, force: true })
   await mkdir(dir + '/assets', { recursive: true })
   for (const f of ['NOTICE.txt', 'Apache.txt', 'OFL.txt']) await cp('assets/' + f, dir + '/assets/' + f)
+  await cp('node_modules/@fontsource-variable/onest/LICENSE', dir + '/assets/Onest-LICENSE.txt')
 }
 await cp('assets/portrait.png', 'dist/assets/portrait.png')
+// The profile uses the original photo. The home page only shows a small avatar.
+const portrait = (await readFile('assets/portrait.png')).toString('base64')
+const avatar = new Resvg(
+  `<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128"><image width="128" height="128" xlink:href="data:image/png;base64,${portrait}"/></svg>`,
+)
+await writeFile('dist/assets/author.png', avatar.render().asPng())
+for (const lang of ['ru', 'en']) {
+  const file = career(lang).file
+  await cp('assets/' + file, 'dist/assets/' + file)
+}
 const favicon =
   'data:image/svg+xml;base64,' +
   Buffer.from(
-    (await readFile('assets/shark.svg', 'utf8')).replace('fill="white"', 'fill="#fc775a"'),
+    (await readFile('assets/shark.svg', 'utf8')).replace('fill="white"', 'fill="#1084e9"'),
   ).toString('base64')
 const bootstrap = await readFile('redirect.js', 'utf8')
 const result = await build({
+  // The host may check out site/ without the legacy Next.js tsconfig one level up.
+  tsconfigRaw: { compilerOptions: { alwaysStrict: true } },
   entryPoints: ['src/browser.js', 'src/site.css', 'src/showcase.css'],
   bundle: true,
   format: 'iife',
@@ -81,11 +96,12 @@ async function moved(origin, route, dest) {
 function simpleSeo(kind, item) {
   const { title, description, canonical, origin, name, label, project } = item
   const lang = language(),
-    file = lang + '-' + kind + (project ? '-' + project : '') + '-v3.png'
+    file = socialFile(lang, kind, project)
   const img = origin + '/assets/social/' + file
   const type = {
     home: 'WebPage',
     about: 'ProfilePage',
+    resume: 'ProfilePage',
     article: 'Article',
     articles: 'CollectionPage',
     demos: 'CollectionPage',
@@ -95,7 +111,9 @@ function simpleSeo(kind, item) {
     '@id': homeOrigin + '/#ilya',
     name,
     url: homeOrigin + '/' + lang + '/about/',
-    sameAs: ['https://github.com/arcforgelab', telegram],
+    sameAs: socialProfiles,
+    jobTitle: career(lang).job,
+    worksFor: { '@type': 'Organization', name: 'SmartOm' },
   }
   const site = { '@type': 'WebSite', '@id': origin + '/#site', url: origin + '/', name: 'ArcForgeLab' }
   const page = {
@@ -108,7 +126,13 @@ function simpleSeo(kind, item) {
     isPartOf: { '@id': site['@id'] },
     inLanguage: lang,
   }
-  if (kind === 'about') page.mainEntity = page.author
+  if (kind === 'about' || kind === 'resume') page.mainEntity = page.author
+  if (kind === 'resume')
+    page.encoding = {
+      '@type': 'MediaObject',
+      contentUrl: homeOrigin + '/assets/' + career(lang).file,
+      encodingFormat: 'application/pdf',
+    }
   if (kind === 'article') page.headline = title
   const tags = {
     description,
@@ -160,7 +184,7 @@ async function emit({ origin, title, canonical, body, data, archive = false }) {
 ${origin === homeOrigin ? `<script>${bootstrap}</script><meta name="yandex-verification" content="82dd14821f7c3b28">` : ''}
 <title>${esc(title)}</title>
 ${headMarkup(data)}
-<meta name="theme-color" content="#f8f6ed">
+<meta name="theme-color" content="#fbfcff">
 <link rel="canonical" href="${esc(canonical)}">${links}
 <link rel="icon" href="${favicon}">
 <link rel="stylesheet" href="${archive ? names.site : names.showcase}">
@@ -180,6 +204,7 @@ for (const english of [false, true]) {
   for (const [kind, id] of [
     ['home'],
     ['about'],
+    ['resume'],
     ['articles'],
     ['demos'],
     ...stories.map((s) => ['article', s.slug]),
@@ -199,7 +224,7 @@ for (const english of [false, true]) {
 await moved(techOrigin, base, techOrigin + '/ru/work/')
 for (const o of [homeOrigin, techOrigin]) await moved(o, base + 'work/', techOrigin + '/ru/work/')
 await moved(homeOrigin, base + 'projects/', techOrigin + '/ru/work/')
-for (const [id, folder, , titles] of demos) {
+for (const [id, folder, , titles, , project] of demos) {
   const dir = 'dist-demos/' + id
   await mkdir(dir, { recursive: true })
   // Allow-list only public, self-contained files. Never copy a client project.
@@ -218,10 +243,27 @@ for (const [id, folder, , titles] of demos) {
     base + id + '/',
     `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,follow"><title>${esc(titles[0])} · ArcForgeLab</title><link rel="icon" href="${favicon}">
-<style>*{box-sizing:border-box}body{margin:0;display:grid;grid-template-rows:44px 1fr;height:100vh;height:100dvh;color:#fbfaf4;background:#062749;font:15px Arial,sans-serif}nav{display:flex;align-items:center;justify-content:space-between;padding:0 4vw}a{color:#fff;text-decoration:none;padding:10px 0}a:hover{text-decoration:underline}iframe{display:block;width:100%;height:100%;border:0;background:#fff}span{font-size:13px;color:#a6e3db}</style>
-<nav><a href="${base}ru/">← Все демо</a><span>Тестовые данные</span></nav>
-<iframe title="${esc(titles[0])}" src="app.html" referrerpolicy="no-referrer"></iframe>
-<script>if(new URLSearchParams(location.search).get('lang')==='en'){document.documentElement.lang='en';document.querySelector('a').href='${base}en/';document.querySelector('a').textContent='← All demos';document.querySelector('span').textContent='Sample data · Russian UI'}</script></html>`,
+<style>*{box-sizing:border-box}body{margin:0;display:grid;grid-template-rows:auto 1fr;height:100vh;height:100dvh;color:#fbfcff;background:#011c51;font:15px Arial,sans-serif}nav{display:flex;flex-wrap:wrap;align-items:center;gap:0 20px;padding:0 4vw;min-height:44px}a{color:#fff;text-decoration:none;padding:12px 0}a:hover{text-decoration:underline}iframe{display:block;width:100%;height:100%;border:0;background:#fff}span{margin-left:auto;font-size:13px;color:#78d9d8}@media(max-width:500px){nav{font-size:14px;gap:0 12px}span{font-size:12px;padding:0 0 8px 0}a+a+span{flex-basis:100%}a+span{padding-block:6px}}</style>
+<nav><a href="${base}ru/">← Все демо</a>
+${project ? `<a id="project" href="${techOrigin}/ru/work/${project}/">О проекте ↗</a>` : ''}
+<span>Тестовые данные</span></nav>
+<iframe title="${esc(titles[0])}" data-en="${esc(titles[1])}" src="app.html" referrerpolicy="no-referrer"></iframe>
+<script>
+if(new URLSearchParams(location.search).get('lang')==='en'){
+  document.documentElement.lang='en'
+  const demo = document.querySelector('iframe')
+  demo.title = demo.dataset.en
+  document.title = demo.title + ' · ArcForgeLab'
+  document.querySelector('a').href='${base}en/'
+  document.querySelector('a').textContent='← All demos'
+  document.querySelector('span').textContent='Sample data · Russian UI'
+  const project = document.getElementById('project')
+  if (project) {
+    project.href = project.href.replace('/ru/work/', '/en/work/')
+    project.textContent = 'Case study ↗'
+  }
+}
+</script></html>`,
   )
 }
 for (const [alias, id] of Object.entries({ crm: 'board', monitor: 'monitoring', tickets: 'telegram' }))
@@ -238,7 +280,9 @@ for (const [origin, dir] of editions) {
   await writeFile(dir + '/.nojekyll', '')
   await writeFile(
     dir + '/404.html',
-    `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · ArcForgeLab</title><link rel="stylesheet" href="${names.showcase}"><main class="reading wrap"><h1>404</h1><p>Такой страницы нет.</p><a class="pill" href="${base}">ArcForgeLab</a></main></html>`,
+    `<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>404 · ArcForgeLab</title><link rel="icon" href="${favicon}"><link rel="stylesheet" href="${names.showcase}">
+<main class="missing wrap"><h1>404</h1><p>Такой страницы нет.</p><a class="pill" href="${base}">Вернуться на главную</a></main>
+<script>if(location.pathname.startsWith('${base}en/')){document.documentElement.lang='en';document.querySelector('p').textContent='Page not found.';const link=document.querySelector('a');link.href='${base}en/';link.textContent='Back to home'}</script></html>`,
   )
   console.log(origin, dir, paths.length + ' indexable pages')
 }

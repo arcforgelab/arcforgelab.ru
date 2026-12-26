@@ -36,7 +36,7 @@
   background: var(--paper);
 }
 .save {
-  border-radius: 50%;
+  border-radius: 7px;
   display: grid;
   place-items: center;
   min-width: 34px;
@@ -46,10 +46,10 @@
 }
 .save:hover,
 .record .save:hover {
-  background: #ffdfcd;
+  background: var(--mint);
 }
 .save[aria-pressed='true'] .i {
-  fill: var(--orange);
+  fill: var(--copper);
 }
 .save .i {
   width: 18px;
@@ -59,16 +59,17 @@
   font: 19px var(--display);
   padding: 24px;
   gap: 12px;
-  background: #efe9d8;
-  border-top: 1px solid #c6bda8;
+  background: #eaf4ff;
+  border-top: 1px solid var(--line);
   margin-top: 32px;
   border-radius: 4px;
 }
 .archive-drawer .i:last-child {
   margin-left: auto;
 }
+.archive-drawer:hover,
 .tags a:hover {
-  background: #aee3d6;
+  background: var(--mint);
 }
 .case-actions {
   gap: 20px;
@@ -125,16 +126,31 @@
 }
 .site-footer {
   font: 16px var(--display);
-  color: #e6f4f4;
-  background: var(--navy);
+  color: white;
+  background:
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--deep) var(--inset),
+      var(--deep) calc(100% - var(--inset)),
+      transparent
+    ),
+    url('../assets/circuit-dark.svg') left -54px top -42px no-repeat,
+    url('../assets/circuit-dark.svg') right -53px top -42px no-repeat var(--deep);
+}
+.site-footer .spread {
+  flex-wrap: wrap;
+  gap: 0 16px;
 }
 .site-footer a {
   padding: 25px 0;
   gap: 8px;
 }
-.site-footer a:hover,
+.site-footer a:hover {
+  color: var(--mint);
+}
 .extra-lab:hover {
-  color: var(--orange);
+  color: var(--blue);
 }
 .extra-lab {
   gap: 14px;
@@ -263,9 +279,17 @@
     font-size: 13px;
   }
 }
-.case .demo-jump { margin-top: 24px; width: fit-content; }
-.site-footer .spread { flex-wrap: wrap; row-gap: 12px; }
-.site-footer .spread { column-gap: 16px; }
+.case .case-article {
+  color: var(--blue);
+  width: fit-content;
+  margin-block: 14px;
+}
+.case .demo-jump {
+  margin-top: 24px;
+  width: fit-content;
+}
 @media (max-width: 720px) {
-  .site-footer .spread { justify-content: flex-start; }
+  .site-footer .spread {
+    justify-content: flex-start;
+  }
 }

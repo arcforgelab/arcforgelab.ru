@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFile, stat } from 'node:fs/promises'
+import { readFile, readdir, stat } from 'node:fs/promises'
 import { runInNewContext } from 'node:vm'
 import { pages, url, base } from '../src/state.js'
 import { techOrigin, homeOrigin, demoOrigin, contact, demoFor } from '../src/domains.js'
@@ -23,6 +23,7 @@ test('home stays small, highlights exactly two projects and has no archive runti
       assert.ok(home.includes(demoOrigin + '/' + demoFor[p.id] + '/'))
     }
     assert.ok(home.includes('mailto:' + contact))
+    assert.ok(home.includes('href="' + base + lang + '/about/"'))
     assert.doesNotMatch(
       home,
       /arcforgelab\.tech\/..\/work\/graph|<script[^>]+src=|id="facets"|data-save=|data-note|chart-inline/,
@@ -30,6 +31,26 @@ test('home stays small, highlights exactly two projects and has no archive runti
     assert.equal((home.match(/<h1>/g) || []).length, 1)
     assert.ok(home.includes('rel="canonical" href="' + homeOrigin + '/' + lang + '/"'))
     assert.ok(home.length < 75000)
+  }
+})
+test('each edition serves the fonts and illustrations referenced by its stylesheets', async () => {
+  for (const dir of roots.values()) {
+    const assets = dir + '/assets/'
+    const styles = (await readdir(assets)).filter((name) => name.endsWith('.css'))
+    assert.ok(styles.length)
+    for (const sheet of styles) {
+      const css = await readFile(assets + sheet, 'utf8')
+      const urls = Array.from(css.matchAll(/url\(["']?([^)"']+)["']?\)/g), (m) => m[1])
+      for (const name of ['Cloick', 'Sabir', 'rest', sheet.startsWith('showcase-') ? 'ice' : 'circuit-dark'])
+        assert.ok(
+          urls.some((url) => url.includes(name + '-')),
+          sheet + ' → ' + name,
+        )
+      for (const url of urls) {
+        if (url.startsWith('data:') || url.startsWith('#')) continue
+        assert.ok((await stat(assets + url)).size, dir + ' → ' + url)
+      }
+    }
   }
 })
 test('old project and interactive links move with query strings and fragments', async () => {
@@ -60,7 +81,7 @@ test('all sitemap URLs have matching canonicals, local resources and language al
     const paths = Array.from((await load(domain, '/sitemap.xml')).matchAll(/<loc>(.*?)<\/loc>/g), (m) => m[1])
     assert.equal(
       paths.length,
-      domain === techOrigin ? 2 * (pages.length - 3 + 1 + stories.length) : domain === homeOrigin ? 4 : 2,
+      domain === techOrigin ? 2 * (pages.length - 3 + 1 + stories.length) : domain === homeOrigin ? 6 : 2,
     )
     assert.ok((await load(domain, '/robots.txt')).includes('Sitemap: ' + domain + '/sitemap.xml'))
     for (const address of paths) {

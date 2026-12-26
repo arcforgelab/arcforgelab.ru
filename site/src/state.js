@@ -52,8 +52,8 @@ const viewPaths = {
 const dynamic = { lab: 'complex/', experiment: 'experiments/', project: 'work/' }
 export const catalogue = () => ['work', 'list', 'graph'].includes(frame)
 export function url(name, key = '', english = en, search = '') {
-  if (name === 'home' || name === 'about')
-    return homeOrigin + (english ? '/en/' : '/ru/') + (name === 'about' ? 'about/' : '')
+  if (name === 'home' || name === 'about' || name === 'resume')
+    return homeOrigin + (english ? '/en/' : '/ru/') + (name === 'home' ? '' : name + '/')
   const query = new URLSearchParams(search)
   if (name === 'graph' && key) query.set('node', key)
   if (name === 'work' && /^d[1-7]$/.test(key)) query.set('dept', key[1])

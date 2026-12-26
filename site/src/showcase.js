@@ -1,13 +1,13 @@
-import { brand, printArt } from './polar.js'
+import { brand, mark } from './polar.js'
 import { byId, esc, base } from './state.js'
 import { cover } from './covers.js'
-import { homeOrigin, techOrigin, demoOrigin, demoFor, contact, telegram } from './domains.js'
-import { demos, stories, selected } from './editions.js'
+import { homeOrigin, techOrigin, demoOrigin, contact, telegram, github, gitlab } from './domains.js'
+import { demos, stories } from './editions.js'
 
-const arrow =
-  '<svg aria-hidden="true" viewBox="0 0 24 24" class="arrow"><path d="M5 19 19 5M6 5H19V18" fill="none" stroke="currentColor" stroke-width="1.8"/></svg>'
+import { arrow, portfolio } from './portfolio.js'
+
 const logo = '<span class="logo" aria-hidden="true">' + brand + '</span>ArcForgeLab'
-const github = 'https://github.com/arcforgelab'
+const footerLogo = `<span class="logo" aria-hidden="true"><svg viewBox="0 0 405 235"><path fill="currentColor" fill-rule="evenodd" d="${mark}"/></svg></span>ArcForgeLab`
 export function showcase(kind, lang, id = '') {
   const alt = lang === 'en',
     at = Number(alt)
@@ -19,93 +19,81 @@ export function showcase(kind, lang, id = '') {
   const work = tech + 'work/',
     articles = tech + 'articles/'
   const isHome = kind === 'home',
-    isAbout = kind === 'about'
+    isAbout = kind === 'about',
+    isResume = kind === 'resume'
+  const personal = isHome || isAbout || isResume
   const isGallery = kind === 'demos',
     isArticle = kind === 'article'
   const story = stories.find((p) => p.slug === id)
-  const section = isHome || isAbout ? homeOrigin : isGallery ? demoOrigin : techOrigin
+  const section = personal ? homeOrigin : isGallery ? demoOrigin : techOrigin
   const path =
-    isHome || isGallery ? '' : isAbout ? 'about/' : isArticle ? 'articles/' + id + '/' : 'articles/'
+    isHome || isGallery ? '' : personal ? kind + '/' : isArticle ? 'articles/' + id + '/' : 'articles/'
   const title = isHome
-    ? name + t(' — разработка веб-сервисов и API', ' — Web services and APIs')
-    : isAbout
-      ? t('Обо мне · ', 'About · ') + name
-      : isGallery
-        ? t('Интерактивные демо', 'Interactive demos')
-        : isArticle
-          ? story.title[at]
-          : t('Статьи о разработке', 'Engineering articles')
+    ? name + t(' — backend-разработка и инфраструктура', ' — Backend engineering and infrastructure')
+    : isResume
+      ? t('Резюме · ', 'Résumé · ') + name
+      : isAbout
+        ? t('Обо мне · ', 'About · ') + name
+        : isGallery
+          ? t('Интерактивные демо', 'Interactive demos')
+          : isArticle
+            ? story.title[at]
+            : t('Статьи о разработке', 'Engineering articles')
   const description = isHome
     ? t(
-        'Илья Христофоров, backend-инженер. Разрабатываю веб-сервисы, API и интеграции. Две работы из практики и способы связаться со мной.',
-        'Ilya Khristoforov, backend engineer. Web services, APIs and integrations. Two selected projects and how to get in touch.',
+        'Илья Христофоров, старший разработчик в SmartOm. Проектирую API, разрабатываю веб-сервисы и автоматизирую выпуск приложений. Проекты, эксперименты и резюме.',
+        'Ilya Khristoforov, Senior Software Developer at SmartOm. Backend services, API design, automated deployments, interactive examples and résumé.',
       )
-    : isAbout
+    : isResume
       ? t(
-          'Опыт Ильи Христофорова в разработке продуктов и запуске сервисов. Связаться по почте или в Telegram.',
-          'Ilya Khristoforov’s work on digital products and deployments. Email and Telegram contact details.',
+          'Резюме Ильи Христофорова. Старший разработчик в SmartOm, Якутск. TypeScript, PostgreSQL, Docker, GitLab CI/CD. Опыт, технические решения и PDF.',
+          'Ilya Khristoforov’s résumé. Senior Software Developer at SmartOm in Yakutsk. TypeScript, PostgreSQL, Docker, GitLab CI/CD. Projects, experience and a downloadable PDF.',
         )
-      : isGallery
+      : isAbout
         ? t(
-            'Попробуйте магазин, видеотеку, расписание, аналитику и другие интерактивные примеры в браузере на вымышленных данных.',
-            'Explore a store, video library, schedule, analytics and other hands-on examples with fictional data.',
+            'Опыт Ильи Христофорова в разработке продуктов и запуске сервисов. Связаться по почте или в Telegram.',
+            'Ilya Khristoforov’s work on digital products and deployments. Email and Telegram contact details.',
           )
-        : isArticle
-          ? story.intro[at]
-          : t(
-              'Инженерные разборы Ильи Христофорова. Пропуска, кэширование видео и надёжный учёт платежей.',
-              'Engineering notes by Ilya Khristoforov on event passes, video caching and reliable payment accounting.',
+        : isGallery
+          ? t(
+              'Попробуйте магазин, видеотеку, расписание, аналитику и другие интерактивные примеры в браузере на вымышленных данных.',
+              'Explore a store, video library, schedule, analytics and other hands-on examples with fictional data.',
             )
+          : isArticle
+            ? story.intro[at]
+            : t(
+                'Инженерные разборы Ильи Христофорова. Пропуска, кэширование видео и надёжный учёт платежей.',
+                'Engineering notes by Ilya Khristoforov on event passes, video caching and reliable payment accounting.',
+              )
   const baseLink = section + '/' + lang + '/' + path
-  const homeRef = isHome ? '' : home
-  const menu =
-    isHome || isAbout
-      ? [
-          [homeRef + '#work', t('Работы', 'Work')],
-          [articles, t('Статьи', 'Articles')],
-          [demosURL, t('Демо', 'Demos')],
-          ['#contact', t('Контакты', 'Contact')],
-        ]
-      : [
-          [work, t('Проекты', 'Projects')],
-          [articles, t('Статьи', 'Articles')],
-          [demosURL, t('Демо', 'Demos')],
-          [home + '#contact', t('Контакты', 'Contact')],
-        ]
-  const header = `<header class="mast wrap">
-    <a class="word" href="${home}">${logo}</a>
-    <nav aria-label="${t('Навигация', 'Navigation')}">${menu.map(([href, text]) => `<a href="${href}"${href === baseLink ? ' aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
-    <div class="langs">${['ru', 'en'].map((l) => `<a href="${base + l + '/' + path}" hreflang="${l}" lang="${l}" ${l === lang ? 'aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('<span>/</span>')}</div>
+  const front = personal ? base + lang + '/' : home
+  const current = personal ? front + path : baseLink
+  const menu = personal
+    ? [
+        [(isHome ? '' : front) + '#work', t('Проекты', 'Work')],
+        [front + 'about/', t('Обо мне', 'About')],
+        [front + 'resume/', t('Резюме', 'Résumé')],
+        [articles, t('Статьи', 'Articles')],
+        [demosURL, t('Демо', 'Demos')],
+      ]
+    : [
+        [work, t('Проекты', 'Projects')],
+        [tech + 'complex/', t('Лаборатория', 'Lab')],
+        [articles, t('Статьи', 'Articles')],
+        [demosURL, t('Демо', 'Demos')],
+      ]
+  const header = `<a class="skip" href="#main">${t('К содержанию', 'Skip to content')}</a>
+  <header class="mast wrap">
+    <a class="word" href="${front}">${logo}</a>
+    <nav aria-label="${t('Навигация', 'Navigation')}">${menu.map(([href, text]) => `<a href="${href}"${href === current ? ' aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
+    <div class="mast-actions">
+      <div class="langs">${['ru', 'en'].map((l) => `<a href="${base + l + '/' + path}" hreflang="${l}" lang="${l}"${l === lang ? ' aria-current="page"' : ''}>${l.toUpperCase()}</a>`).join('<span aria-hidden="true">/</span>')}</div>
+      <a class="write" href="${personal ? '' : home}#contact">${t('Связаться', 'Contact')}</a>
+    </div>
   </header>`
-  const footer = `<footer class="wrap"><a class="word" href="${home}">${logo}</a><a href="${github}">GitHub ${arrow}</a><a href="${telegram}">Telegram ${arrow}</a><a href="mailto:${contact}">${contact}</a></footer>`
-  const hero = () => `<div class="hero"><div class="polar">${printArt('day')}</div>${header}
-    <div class="wrap heading"><p class="eyebrow"><span class="dot"></span>${t('Якутск, Россия', 'Yakutsk, Russia')}</p>
-    <h1>${name.replace(' ', '<br>')}</h1>
-    <h2>${t('Backend-инженер и архитектор систем', 'Backend engineer & systems architect')}</h2>
-    <p class="intro">${t('Разрабатываю веб-сервисы и API. Помогаю командам связать системы, запустить продукт и поддерживать его после релиза.', 'I build web services and APIs, connect systems and help teams take products into production and keep them running.')}</p>
-    <div class="calls"><a class="pill" href="${telegram}">${t('Обсудить проект', 'Discuss a project')} ${arrow}</a><a href="#work">${t('Мои работы', 'Selected work')} <span>↓</span></a></div>
-    </div><div class="mobile-sea">${printArt('day', true).replaceAll('id="', 'id="mob-').replaceAll('url(#', 'url(#mob-')}</div></div>`
-  const cases =
-    () => `<section class="sea" id="work"><div class="wrap"><div class="section-title"><h2>${t('Избранные проекты', 'Selected projects')}</h2><a href="${work}">${t('Все проекты', 'All projects')} ${arrow}</a></div><div class="pair">
-    ${selected
-      .map(({ id, label, story, role, demo }) => {
-        const project = byId(id),
-          detail = work + id + '/'
-        return `<article class="feature"><a class="illustration" aria-label="${esc(project.title[at])}" href="${detail}">${cover(project)}</a>
-      <p class="eyebrow">${label[at]}</p><h3><a href="${detail}">${project.title[at]} ${arrow}</a></h3>
-      <p>${story[at]}</p><p class="role">${role[at]}</p>
-      <div class="case-links"><a href="${detail}">${t('Разбор проекта', 'Case study')} ${arrow}</a><a href="${demoOrigin}/${demoFor[id]}/${alt ? '?lang=en' : ''}">${demo[at]} ${arrow}</a></div></article>`
-      })
-      .join('')}</div></div></section>`
-  const author = () => `<section class="bio wrap" id="contact">
-    <img src="${base}assets/portrait.png" width="912" height="912" alt="${name}" ${isAbout ? '' : 'loading="lazy"'}>
-    <div><p class="eyebrow">${t('Илья Христофоров · Якутск', 'Ilya Khristoforov · Yakutsk')}</p>
-    ${isAbout ? `<h1>${name}</h1>` : `<h2>${t('Обсудим задачу?', 'Have a project in mind?')}</h2>`}
-    <p>${t('В коммерческой разработке с 2022 года. Работаю ведущим разработчиком. Выступал на DriveeCon с докладом об автоматизации инфраструктуры, был экспертом HACK-the-ICE 8.0.', 'I’ve worked in commercial software development since 2022 and now work as a lead developer. I spoke at DriveeCon about infrastructure automation and served as an expert at HACK-the-ICE 8.0.')}</p>
-    ${isAbout ? `<p>${t('Моя специализация — серверная разработка. Проектирую API и модели данных, разбираюсь в работе существующих систем и автоматизирую выпуск приложений. Основные инструменты — TypeScript, PostgreSQL, Docker и GitLab CI/CD.', 'I specialise in backend engineering. I design APIs and data models, investigate existing systems and automate releases with TypeScript, PostgreSQL, Docker and GitLab CI/CD.')}</p>` : ''}
-    <p>${t('Напишите, что хотите запустить или исправить. Я уточню детали и предложу, с чего начать.', 'Tell me what you want to launch or fix. I’ll ask about the details and suggest a first step.')}</p>
-    <div class="calls"><a class="pill" href="mailto:${contact}">${contact} ${arrow}</a><a href="${telegram}">Telegram ${arrow}</a></div></div>
-  </section>`
+  const footer = `<footer><div class="wrap"><a class="word" href="${front}">${footerLogo}</a>
+    <a href="${front}resume/">${t('Резюме', 'Résumé')}</a><a href="${github}">GitHub ${arrow}</a><a href="${gitlab}">GitLab ${arrow}</a>
+    <a href="${telegram}">Telegram ${arrow}</a><a href="mailto:${contact}">${contact}</a></div></footer>`
   const articlesPage = () =>
     `<main class="wrap library"><h1>${t('Статьи', 'Articles')}</h1>${stories
       .map(
@@ -131,18 +119,15 @@ export function showcase(kind, lang, id = '') {
     <h2>${title[at]} ${arrow}</h2><p>${how[at]}</p></a>`,
       )
       .join('')}</div></main>`
-  const content = isHome
-    ? `<main>${hero()}${cases()}${author()}</main>`
-    : header +
-      (isAbout
-        ? `<main>${author()}</main>`
-        : isGallery
-          ? gallery()
-          : isArticle
-            ? storyPage()
-            : articlesPage())
+  const content = personal
+    ? portfolio(lang, kind)
+    : isGallery
+      ? gallery()
+      : isArticle
+        ? storyPage()
+        : articlesPage()
   return {
-    content: content + footer,
+    content: header + content.replace('<main', '<main id="main" tabindex="-1"') + footer,
     title,
     description,
     canonical: baseLink,
@@ -150,6 +135,6 @@ export function showcase(kind, lang, id = '') {
     path,
     name,
     project: story?.project,
-    label: isHome ? name : title,
+    label: isHome ? name : isAbout ? t('Обо мне', 'About me') : isResume ? t('Резюме', 'Résumé') : title,
   }
 }
